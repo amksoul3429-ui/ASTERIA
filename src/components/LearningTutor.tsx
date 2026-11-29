@@ -14,7 +14,8 @@ export default function LearningTutor({data,onChange,onNavigate}:Props){
  const [minutes,setMinutes]=useState(30),[selectedCourse,setSelectedCourse]=useState(""),[selectedLesson,setSelectedLesson]=useState("");
  const [messages,setMessages]=useState<Message[]>([{role:"assistant",content:"Welcome to your learning studio. I can help you plan a focused session, reason through a concept, or practise retrieval. You can also run a diagnostic to find which concepts need attention."}]);
  const [draft,setDraft]=useState(""),[busy,setBusy]=useState(false),[endpoint,setEndpoint]=useState(()=>{try{return localStorage.getItem(ENDPOINT_KEY)||""}catch{return ""}}),[accessToken,setAccessToken]=useState(""),[showSettings,setShowSettings]=useState(false),[connection,setConnection]=useState("local");
- const [quiz,setQuiz]=useState<ReturnType<typeof diagnosticQuestions>>([]),[answers,setAnswers]=useState<Record<string,number>>({}),[result,setResult]=useState<ReturnType<typeof scoreDiagnostic>|null>(null),[quizSize,setQuizSize]=useState(5);\n const [topic,setTopic]=useState(""),[learningGoal,setLearningGoal]=useState(""),[courseLevel,setCourseLevel]=useState("Beginner"),[lessonCount,setLessonCount]=useState(6),[generating,setGenerating]=useState(false),[generationStatus,setGenerationStatus]=useState("");
+ const [quiz,setQuiz]=useState<ReturnType<typeof diagnosticQuestions>>([]),[answers,setAnswers]=useState<Record<string,number>>({}),[result,setResult]=useState<ReturnType<typeof scoreDiagnostic>|null>(null),[quizSize,setQuizSize]=useState(5);
+ const [topic,setTopic]=useState(""),[learningGoal,setLearningGoal]=useState(""),[courseLevel,setCourseLevel]=useState("Beginner"),[lessonCount,setLessonCount]=useState(6),[generating,setGenerating]=useState(false),[generationStatus,setGenerationStatus]=useState("");
  const course=courses.find(c=>c?.id===selectedCourse),lesson=course?.lessons.find(l=>l.id===selectedLesson);
  const session=useMemo(()=>buildStudySession(courses,minutes),[courses,minutes]);
  const availableQuestions=useMemo(()=>diagnosticQuestions(courses,30),[courses]);
@@ -31,7 +32,7 @@ export default function LearningTutor({data,onChange,onNavigate}:Props){
    const generated=JSON.parse(json);if(!generated||typeof generated.title!=="string"||!Array.isArray(generated.lessons)||generated.lessons.length<3)throw new Error("The generated course did not match the required structure.");
    const lessons=generated.lessons.slice(0,12).map((item:any,index:number)=>{
     if(!item||typeof item.title!=="string"||typeof item.content!=="string"||item.content.length<80)throw new Error("Lesson "+(index+1)+" is missing substantial teaching content.");
-    const q=item.question;if(!q||typeof q.prompt!=="string"||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=q.options.length)throw new Error("Lesson "+(index+1)+" is missing a valid knowledge check.");
+    const q=item.question;if(!q||typeof q.prompt!=="string"||!Array.isArray(q.options)||q.options.length<2||!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=Math.min(q.options.length,6))throw new Error("Lesson "+(index+1)+" is missing a valid knowledge check.");
     return {id:crypto.randomUUID(),title:item.title.slice(0,160),summary:String(item.summary||"").slice(0,1000),content:item.content.slice(0,12000),objectives:Array.isArray(item.objectives)?item.objectives.slice(0,8).map((x:any)=>String(x).slice(0,240)):[],estimatedMinutes:Math.min(180,Math.max(5,Number(item.estimatedMinutes)||20)),resources:[],question:{prompt:q.prompt.slice(0,1000),options:q.options.slice(0,6).map((x:any)=>String(x).slice(0,300)),answerIndex:q.answerIndex,explanation:String(q.explanation||"").slice(0,1200)},done:false,reviewIntervalDays:0,reviewStreak:0,assessmentAttempts:0,assessmentCorrect:0};
    });
    if(lessons.length<3)throw new Error("At least three lessons are required.");
@@ -59,7 +60,12 @@ export default function LearningTutor({data,onChange,onNavigate}:Props){
   if(!endpoint.trim()){setConnection("local");return;}setConnection("checking");
   try{const response=await fetch(endpoint.trim(),{method:"POST",headers:{"content-type":"application/json",...(accessToken?{"Authorization":"Bearer "+accessToken}:{})},body:JSON.stringify({messages:[{role:"user",content:"Reply with exactly: ASTERIA tutor connection successful."}],context:{product:"ASTERIA",connectionTest:true}})});const body=await response.json();if(!response.ok||!(body.reply||body.response))throw new Error();setConnection("connected");}catch{setConnection("error");}
  };
- const startSession=()=>{const lines=session.items.map((item,i)=>(i+1)+". "+item.kind.toUpperCase()+": "+item.lessonTitle+" · "+item.minutes+" min — "+item.reason);setMessages(current=>[...current,{role:"assistant",content:session.empty?"Your learning library has no unlocked unfinished lessons or due reviews yet. Add or unlock a course in Knowledge Library to build a personalised session.":"Your "+session.plannedMinutes+"-minute adaptive session is ready:\n\n"+lines.join("\n")+"\n\n"+session.focus+". After each item, explain the idea from memory and check the gaps."}]);};
+ const startSession=()=>{const lines=session.items.map((item,i)=>(i+1)+". "+item.kind.toUpperCase()+": "+item.lessonTitle+" · "+item.minutes+" min — "+item.reason);setMessages(current=>[...current,{role:"assistant",content:session.empty?"Your learning library has no unlocked unfinished lessons or due reviews yet. Add or unlock a course in Knowledge Library to build a personalised session.":"Your "+session.plannedMinutes+"-minute adaptive session is ready:
+
+"+lines.join("
+")+"
+
+"+session.focus+". After each item, explain the idea from memory and check the gaps."}]);};
  return <div className="lt-page">
   <header className="lt-hero"><div><span className="lt-eyebrow"><Sparkles size={13}/> ASTERIA LEARNING INTELLIGENCE</span><h1>Learn with intention.<br/><em>Master with evidence.</em></h1><p>An adaptive study space using course progress, assessment history and revision schedules to guide your next useful step.</p></div><div className="lt-hero-orbit"><BrainCircuit size={44}/><span>✧</span></div></header>
   <section className="lt-profile"><div className="lt-profile-head"><div><span className="lt-eyebrow">LEARNER MODEL</span><h2>Your learning profile</h2></div><span className={"lt-confidence "+profile.confidence}>{profile.confidence} signal</span></div>
