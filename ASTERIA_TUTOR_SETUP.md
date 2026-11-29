@@ -1,6 +1,6 @@
 # ASTERIA remote tutor setup
 
-The Learning Intelligence workspace works locally without an AI service. To enable generative tutoring, deploy this separate Cloudflare Worker. It is intentionally independent of the AERIS Worker and keeps the model binding and access secret on the server.
+The Learning Intelligence workspace works locally without an AI service. When the remote tutor is connected, it can also generate personalised learning pathways with lesson content and embedded knowledge checks. To enable generative tutoring, deploy this separate Cloudflare Worker. It is intentionally independent of the AERIS Worker and keeps the model binding and access secret on the server.
 
 ## Deploy
 
