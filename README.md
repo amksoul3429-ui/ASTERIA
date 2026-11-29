@@ -28,7 +28,7 @@ The adaptive learning engine uses saved course completion, question attempts, ac
 - run diagnostic assessments from the available course question bank and update revision scheduling from attempted answers;
 - provide local study guidance, or connect to a separately deployed remote tutor endpoint.
 
-The local tutor is rule-based, not a generative model. A remote generative tutor requires deploying the dedicated Cloudflare Worker and configuring its access secret. See [ASTERIA_TUTOR_SETUP.md](./ASTERIA_TUTOR_SETUP.md). Do not paste provider API keys into the browser or repository. When remote tutoring is enabled, selected lesson content and learner signals are sent to the configured Worker.
+The local tutor is rule-based, not a generative model. A remote generative tutor requires deploying the dedicated Cloudflare Worker and configuring its access secret. See [ASTERIA_TUTOR_SETUP.md](./ASTERIA_TUTOR_SETUP.md). Optional account-backed cloud transfer is documented in [ASTERIA_CLOUD_SETUP.md](./ASTERIA_CLOUD_SETUP.md). Do not paste provider API keys into the browser or repository. When remote tutoring is enabled, selected lesson content and learner signals are sent to the configured Worker.
 
 ## Run locally
 
@@ -59,7 +59,7 @@ Open the URL in Chrome on Android or another supported browser and use **Install
 - Cross-tab updates work in the same browser profile; this is not cloud or cross-device sync.
 - Standard and encrypted portable backups are available in Settings & Security. Encrypted backups use AES-256-GCM and PBKDF2; protect the passphrase separately.
 - Browser local storage itself is not encrypted at rest.
-- There is no user login, hosted learner database or cross-device cloud sync in this release.
+- Optional Supabase email accounts support private per-user cloud snapshot upload and restore between devices after owner setup. This is explicit transfer, not automatic background sync or live merge.
 - Remote tutor requests are optional. When configured, course/lesson context and learner signals are sent to the endpoint you choose. Review the service's privacy terms before enabling it.
 - YouTube discovery requires a restricted YouTube Data API key. Keep provider credentials out of source control and out of chat.
 
