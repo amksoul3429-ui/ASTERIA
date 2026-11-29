@@ -13,6 +13,7 @@ const PAGE_COLLECTION: Record<Page, DataCollection> = {
   "Dream Life": "goals",
   Evolution: "evolution",
   Knowledge: "knowledge",
+  Tutor: "knowledge",
   Videos: "videos",
   Rewards: "rewards",
   Journal: "journal",
