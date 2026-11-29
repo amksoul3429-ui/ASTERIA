@@ -60,12 +60,7 @@ export default function LearningTutor({data,onChange,onNavigate}:Props){
   if(!endpoint.trim()){setConnection("local");return;}setConnection("checking");
   try{const response=await fetch(endpoint.trim(),{method:"POST",headers:{"content-type":"application/json",...(accessToken?{"Authorization":"Bearer "+accessToken}:{})},body:JSON.stringify({messages:[{role:"user",content:"Reply with exactly: ASTERIA tutor connection successful."}],context:{product:"ASTERIA",connectionTest:true}})});const body=await response.json();if(!response.ok||!(body.reply||body.response))throw new Error();setConnection("connected");}catch{setConnection("error");}
  };
- const startSession=()=>{const lines=session.items.map((item,i)=>(i+1)+". "+item.kind.toUpperCase()+": "+item.lessonTitle+" · "+item.minutes+" min — "+item.reason);setMessages(current=>[...current,{role:"assistant",content:session.empty?"Your learning library has no unlocked unfinished lessons or due reviews yet. Add or unlock a course in Knowledge Library to build a personalised session.":"Your "+session.plannedMinutes+"-minute adaptive session is ready:
-
-"+lines.join("
-")+"
-
-"+session.focus+". After each item, explain the idea from memory and check the gaps."}]);};
+ const startSession=()=>{const lines=session.items.map((item,i)=>(i+1)+". "+item.kind.toUpperCase()+": "+item.lessonTitle+" · "+item.minutes+" min — "+item.reason);const text=session.empty?"Your learning library has no unlocked unfinished lessons or due reviews yet. Add or unlock a course in Knowledge Library to build a personalised session.":"Your "+session.plannedMinutes+"-minute adaptive session is ready:\\n\\n"+lines.join("\\n")+"\\n\\n"+session.focus+". After each item, explain the idea from memory and check the gaps.";setMessages(current=>[...current,{role:"assistant",content:text}]);};
  return <div className="lt-page">
   <header className="lt-hero"><div><span className="lt-eyebrow"><Sparkles size={13}/> ASTERIA LEARNING INTELLIGENCE</span><h1>Learn with intention.<br/><em>Master with evidence.</em></h1><p>An adaptive study space using course progress, assessment history and revision schedules to guide your next useful step.</p></div><div className="lt-hero-orbit"><BrainCircuit size={44}/><span>✧</span></div></header>
   <section className="lt-profile"><div className="lt-profile-head"><div><span className="lt-eyebrow">LEARNER MODEL</span><h2>Your learning profile</h2></div><span className={"lt-confidence "+profile.confidence}>{profile.confidence} signal</span></div>
