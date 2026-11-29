@@ -1,4 +1,3 @@
-import React from "react";
 type Props={id:string;colors:[string,string];className?:string};
 const styles:Record<string,{female?:boolean;hair:string;accent?:string;glasses?:boolean}> = {
  auren:{hair:"M18 62 Q9 18 47 13 Q78 2 99 25 Q116 44 101 83 L92 67 Q90 40 72 35 Q55 51 34 43 L29 85 Z",accent:"M28 25 Q42 4 69 10"},
