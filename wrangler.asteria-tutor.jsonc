@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asteria-learning-tutor",
+  "main": "worker/asteria-tutor/index.js",
+  "compatibility_date": "2026-11-29",
+  "ai": { "binding": "AI" }
+}

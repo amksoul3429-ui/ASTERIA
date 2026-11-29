@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import tutor from "../worker/asteria-tutor/index.js";
+const origin="https://amksoul3429-ui.github.io";
+const env={ASTERIA_ACCESS_TOKEN:"test-token",AI:{run:async(_model,input)=>({response:"A clear explanation."})}};
+const request=(body,headers={})=>new Request("https://worker.example",{method:"POST",headers:{"Origin":origin,"Authorization":"Bearer test-token","content-type":"application/json",...headers},body:JSON.stringify(body)});
+test("rejects origins outside ASTERIA Pages",async()=>{const r=await tutor.fetch(new Request("https://worker.example",{method:"POST",headers:{"Origin":"https://evil.example"}}),env);assert.equal(r.status,403);});
+test("handles CORS preflight",async()=>{const r=await tutor.fetch(new Request("https://worker.example",{method:"OPTIONS",headers:{"Origin":origin}}),env);assert.equal(r.status,204);assert.equal(r.headers.get("access-control-allow-origin"),origin);});
+test("requires the dedicated bearer token",async()=>{const r=await tutor.fetch(request({messages:[{role:"user",content:"hello"}]},{"Authorization":"Bearer wrong"}),env);assert.equal(r.status,401);});
+test("validates conversation shape",async()=>{const r=await tutor.fetch(request({messages:[]}),env);assert.equal(r.status,400);});
+test("calls the AI binding and returns a tutor reply",async()=>{const r=await tutor.fetch(request({messages:[{role:"user",content:"Explain photosynthesis."}],context:{course:{title:"Biology"},lesson:{title:"Photosynthesis",content:"Plants convert light energy."}}}),env);const body=await r.json();assert.equal(r.status,200);assert.equal(body.reply,"A clear explanation.");});
+test("returns a useful error when the AI binding is absent",async()=>{const r=await tutor.fetch(request({messages:[{role:"user",content:"hello"}]}),{ASTERIA_ACCESS_TOKEN:"test-token"});assert.equal(r.status,503);});
