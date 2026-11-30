@@ -107,3 +107,46 @@
 .asc-option > svg.asc-portrait{display:block!important;width:100%!important;height:clamp(92px,23vw,128px)!important;max-height:128px!important;object-fit:cover!important;object-position:center 24%!important;border-radius:9px!important;margin:0 0 4px!important;flex:0 0 auto!important}
 @media(max-width:700px){.asc-option > svg.asc-portrait{height:clamp(90px,27vw,124px)!important;max-height:124px!important}}
 @media(max-width:360px){.asc-option > svg.asc-portrait{height:86px!important}}
+
+
+/* Companion component: explicit light palette, never use dark translucent fallbacks. */
+:root[data-theme="light"] .asteria-shared-companion{
+  background:linear-gradient(125deg,#f1edff 0%,#f8f9ff 58%,#f3f5ff 100%)!important;
+  border:1px solid #c9c2ed!important;
+  box-shadow:0 8px 24px rgba(48,39,96,.08)!important;
+}
+:root[data-theme="light"] .asc-label{color:#55506f!important}
+:root[data-theme="light"] .asc-label svg{color:#6554b5!important}
+:root[data-theme="light"] .asc-label span{color:#6253ad!important}
+:root[data-theme="light"] .asc-current b{color:#20243a!important}
+:root[data-theme="light"] .asc-current small{color:#59627a!important}
+:root[data-theme="light"] .asc-current button{
+  color:#51439e!important;background:#fff!important;border:1px solid #c9c3e7!important;
+}
+:root[data-theme="light"] .asteria-shared-companion>p{color:#515b72!important}
+:root[data-theme="light"] .asc-dialog{
+  background:#fbfcff!important;color:#20243a!important;border-color:#c9c3e7!important;
+  box-shadow:0 25px 90px rgba(24,24,50,.24)!important;
+}
+:root[data-theme="light"] .asc-dialog>header small{color:#6250b0!important}
+:root[data-theme="light"] .asc-dialog h2{color:#20243a!important}
+:root[data-theme="light"] .asc-dialog>header button{background:#f1f2fa!important;color:#46516a!important;border-color:#d6dbea!important}
+:root[data-theme="light"] .asc-desc{color:#536078!important}
+:root[data-theme="light"] .asc-option{
+  background:#fff!important;border-color:#d8ddeb!important;color:#20243a!important;
+  box-shadow:0 2px 8px rgba(30,38,70,.035);
+}
+:root[data-theme="light"] .asc-option:hover{background:#f7f5ff!important;border-color:#b9afe8!important}
+:root[data-theme="light"] .asc-option.selected{
+  background:#f3f0ff!important;border-color:#7968cb!important;
+  box-shadow:0 0 0 1px rgba(121,104,203,.25),0 4px 12px rgba(63,48,126,.08)!important;
+}
+:root[data-theme="light"] .asc-option>b{color:#20243a!important}
+:root[data-theme="light"] .asc-option>small{color:#5b657d!important}
+:root[data-theme="light"] .asc-option>span.asc-trait{color:#46536c!important}
+:root[data-theme="light"] .asc-option>em{color:#5949a8!important}
+:root[data-theme="light"] .asc-dialog>footer{color:#59647a!important;border-color:#dce1ec!important}
+:root[data-theme="light"] .asc-option .asc-portrait{background:#e7eaf4}
+@media(prefers-reduced-motion:no-preference){
+ .asc-option,.asc-current button{transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
+}
