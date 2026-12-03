@@ -45,7 +45,8 @@ function App(){
  useEffect(()=>{if(persistenceError)setToast(persistenceError)},[persistenceError]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),4000);return()=>clearTimeout(t)}},[toast]);
  useEffect(()=>{
-  const onKeyDown=(event:KeyboardEvent)=>{\n   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.asteria-global-search input')?.focus();return;}
+  const onKeyDown=(event:KeyboardEvent)=>{
+   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.asteria-global-search input')?.focus();return;}
    if(event.key==='Escape'){
     if(mobile)setMobile(false);
     if(modal){setModal(null);setEditing(null);}
