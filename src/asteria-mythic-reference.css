@@ -122,3 +122,14 @@ body{background:radial-gradient(ellipse at 15% 0%,rgba(100,57,165,.22),transpare
 @media(prefers-reduced-motion:reduce){.mythic-dashboard *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .mythic-mission-row{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}.mythic-mission-row:hover{background:rgba(158,112,217,.1)}.mythic-mission-row:focus-visible,.mythic-section-title button:focus-visible,.mythic-focus-content button:focus-visible{outline:2px solid var(--myth-gold);outline-offset:2px}
+
+/* Exact artwork extracted from the saved ASTERIA dark/light dashboard reference. */
+.mythic-welcome{background:linear-gradient(110deg,rgba(13,11,36,.92),rgba(20,14,47,.56))!important}
+:root[data-theme="light"] .mythic-welcome{background:linear-gradient(110deg,rgba(255,251,255,.96),rgba(255,251,255,.78))!important}
+.mythic-hero{display:block!important;min-height:0!important;padding:0!important;background:none!important;overflow:hidden!important;border-radius:11px!important}
+.mythic-hero .mythic-reference-art{display:block;width:100%;height:auto;aspect-ratio:8/1;object-fit:cover;border-radius:10px}
+.mythic-companion-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.mythic-light-art{display:none!important}
+:root[data-theme="light"] .mythic-dark-art{display:none!important}
+:root[data-theme="light"] .mythic-light-art{display:block!important}
+@media(max-width:800px){.mythic-hero .mythic-reference-art{aspect-ratio:6.2/1;object-fit:cover}}
