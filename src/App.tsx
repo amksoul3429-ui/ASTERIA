@@ -54,8 +54,8 @@ function App(){
     if(modal){setModal(null);setEditing(null);}
     return;
    }
-   if(event.key==='Tab'&&(mobile||modal)){
-    const dialog=document.querySelector<HTMLElement>(modal?'.backdrop .modal':'.navigation-layer .navigation-panel');
+   if(event.key==='Tab'&&(mobile||modal||companionOpen)){
+    const dialog=document.querySelector<HTMLElement>(modal?'.backdrop .modal':mobile?'.navigation-layer .navigation-panel':'.mobile-guide-sheet');
     if(!dialog)return;
     const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>!element.hasAttribute('hidden'));
     if(!focusable.length)return;
