@@ -1,6 +1,6 @@
-const CACHE = 'asteria-shell-v5';
+const CACHE = 'asteria-shell-v6';
 const BASE = new URL('./', self.location).pathname;
-const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'favicon.svg', BASE + 'asteria-mark.svg'];
+const SHELL = [BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'favicon.svg', BASE + 'asteria-mark.svg', BASE + 'companions/companion-portraits.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

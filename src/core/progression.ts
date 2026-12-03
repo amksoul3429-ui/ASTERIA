@@ -6,7 +6,9 @@ export function levelForXp(value:number){return Math.floor(Math.max(0,Math.floor
 export function levelProgress(value:number){const xp=Math.max(0,Math.floor(Number(value)||0));return {level:levelForXp(xp),current:xp%500,required:500,percent:Math.round((xp%500)/5)};}
 export function rankForLevel(level:number){const ranks=[{level:1,title:"Initiate"},{level:2,title:"Apprentice"},{level:3,title:"Pathfinder"},{level:5,title:"Strategist"},{level:8,title:"Specialist"},{level:12,title:"Vanguard"},{level:16,title:"Architect"},{level:20,title:"Sovereign"}];return [...ranks].reverse().find(r=>level>=r.level)||ranks[0];}
 export function awardProgression(state:ProgressionState,eventId:string,source:string,xp:number,credits:number,now=new Date().toISOString()){
- const safeXp=Math.max(0,Math.floor(Number(xp)||0)),safeCredits=Math.max(0,Math.floor(Number(credits)||0));
+ const safeXp=Math.max(0,Math.floor(Number(xp)||0));
+ void credits;
+ const safeCredits=safeXp;
  if(!eventId.trim())return {awarded:false,state,reason:"A stable reward event ID is required"};
  if(state.activity.some((entry:any)=>entry&&entry.kind==="progression"&&entry.id===eventId))return {awarded:false,state,reason:"This progression reward was already recorded"};
  if(!safeXp&&!safeCredits)return {awarded:false,state,reason:"A reward must contain XP or credits"};

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {createUniversalKnowledgeCourses} from "../.test-build/knowledgeCatalog.js";
 import {normalizeKnowledgeCourse,knowledgeProgress,unlockKnowledgeCourse,completeKnowledgeLesson,evaluateKnowledgeAnswer,knowledgeSummary} from "../.test-build/knowledge.js";
 const course=(id,extra={})=>({id,title:"Foundations of "+id,created:"2026-01-01",subject:"Science",level:"Beginner",unlocked:true,lessons:[{id:"l1",title:"First lesson",content:"Core explanation",estimatedMinutes:20,done:false,question:{prompt:"Check?",options:["A","B"],answerIndex:1,explanation:"B is correct"}}],...extra});
 test("legacy learning records remain readable and preserve completion",()=>{const c=normalizeKnowledgeCourse({id:"old",title:"Organic basics",created:"2026-01-01",subject:"Chemistry",level:"Beginner",done:true});assert.equal(c.subject,"Chemistry");assert.equal(c.done,true);assert.equal(c.lessons[0].done,true);assert.equal(c.unlocked,true)});
@@ -13,3 +14,5 @@ test("assessment answers are evaluated with explanation and no reward bypass",()
 test("summary aggregates course, lesson, progress and study time",()=>{const result=knowledgeSummary([course("a",{lessons:[{id:"1",title:"One",done:true,estimatedMinutes:10},{id:"2",title:"Two",done:false,estimatedMinutes:20}]}),course("b",{unlocked:false,lessons:[{id:"3",title:"Three",done:true,estimatedMinutes:30}]})]);assert.deepEqual(result,{courses:2,unlocked:1,completedCourses:1,lessons:3,completedLessons:2,progress:67,studyMinutes:40})});
 
 test("paid standalone marketplace courses remain locked until credits are spent",()=>{const paid=course("paid",{unlocked:false,prerequisiteCourseId:"",unlockCost:5});const normalized=normalizeKnowledgeCourse(paid);assert.equal(normalized.unlocked,false);const result=unlockKnowledgeCourse([paid],"paid",10,"spend");assert.equal(result.changed,true);assert.equal(result.credits,5);assert.equal(result.courses[0].unlocked,true)});
+
+test("Universal Knowledge marketplace unlock costs stay within the agreed credit tiers",()=>{const courses=createUniversalKnowledgeCourses();assert.ok(courses.every(c=>c.unlockCost===0||[5,10,20,25].includes(c.unlockCost)));});

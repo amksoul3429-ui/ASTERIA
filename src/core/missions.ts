@@ -25,5 +25,5 @@ export function assignMissionToPlanner(missions:Mission[],tasks:PlannerTask[],mi
 }
 export function missionReward(mission:Mission) {
  const xp=Math.max(0,Math.floor(Number(mission.xp)||0));
- return {xp,credits:Math.max(1,Math.floor(xp/10))};
+ return {xp,credits:xp};
 }

@@ -15,5 +15,5 @@ test("planner assignment copies mission details and blocks duplicate links",()=>
  const duplicate=assignMissionToPlanner([m],assigned.tasks,"m1","2026-11-23","t2");assert.equal(duplicate.ok,false);assert.equal(duplicate.tasks.length,1);
 });
 test("mission reward calculation is deterministic and non-negative",()=>{
- assert.deepEqual(missionReward(m),{xp:100,credits:10});assert.deepEqual(missionReward({...m,xp:-5}),{xp:0,credits:1});
+ assert.deepEqual(missionReward(m),{xp:100,credits:100});assert.deepEqual(missionReward({...m,xp:-5}),{xp:0,credits:0});
 });
