@@ -9,6 +9,7 @@ import {useAsteriaTheme} from './hooks/useAsteriaTheme';
 import AppHeader from './components/AppHeader';
 import DesktopSidebar from './components/DesktopSidebar';
 import InsightRail from './components/InsightRail';
+import MobileDock from './components/MobileDock';
 import {blank,today,id,rewardMetrics,type Data,type Item} from './core/appData';
 import CommandCenter from './components/CommandCenter';
 const UniversalExplorer=lazy(()=>import('./UniversalExplorer'));
@@ -40,7 +41,7 @@ function App(){
  const {canInstall,updateReady,install,applyUpdate}=usePwa();
  const[notificationAccess,setNotificationAccess]=useState(getNotificationAccess);
  const {theme,setTheme}=useAsteriaTheme();
- const[page,setPage]=useState<Page>('Overview'),[modal,setModal]=useState<RecordPage|null>(null),[editing,setEditing]=useState<Item|null>(null),[plannerDate,setPlannerDate]=useState(today()),[mobile,setMobile]=useState(false),[toast,setToast]=useState(loadWarning||loadError),[search,setSearch]=useState('');
+ const[page,setPage]=useState<Page>('Overview'),[modal,setModal]=useState<RecordPage|null>(null),[editing,setEditing]=useState<Item|null>(null),[plannerDate,setPlannerDate]=useState(today()),[mobile,setMobile]=useState(false),[companionOpen,setCompanionOpen]=useState(false),[toast,setToast]=useState(loadWarning||loadError),[search,setSearch]=useState('');
  const focusReturnRef=useRef<HTMLElement|null>(null);
  useEffect(()=>{if(persistenceError)setToast(persistenceError)},[persistenceError]);
  useEffect(()=>{if(toast){const t=setTimeout(()=>setToast(''),4000);return()=>clearTimeout(t)}},[toast]);
@@ -49,11 +50,12 @@ function App(){
    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();document.querySelector<HTMLInputElement>('.asteria-global-search input')?.focus();return;}
    if(event.key==='Escape'){
     if(mobile)setMobile(false);
+    if(companionOpen)setCompanionOpen(false);
     if(modal){setModal(null);setEditing(null);}
     return;
    }
-   if(event.key==='Tab'&&(mobile||modal)){
-    const dialog=document.querySelector<HTMLElement>(modal?'.backdrop .modal':'.navigation-layer .navigation-panel');
+   if(event.key==='Tab'&&(mobile||modal||companionOpen)){
+    const dialog=document.querySelector<HTMLElement>(modal?'.backdrop .modal':mobile?'.navigation-layer .navigation-panel':'.mobile-guide-sheet');
     if(!dialog)return;
     const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(element=>!element.hasAttribute('hidden'));
     if(!focusable.length)return;
@@ -64,12 +66,13 @@ function App(){
   };
   window.addEventListener('keydown',onKeyDown);
   return()=>window.removeEventListener('keydown',onKeyDown);
- },[modal,mobile]);
+ },[modal,mobile,companionOpen]);
  useEffect(()=>{
   if(modal)document.querySelector<HTMLElement>('.backdrop .modal input:not([readonly]),.backdrop .modal textarea,.backdrop .modal select')?.focus();
-  else if(mobile)document.querySelector<HTMLElement>('.navigation-panel .close')?.focus();
+  else if(mobile)document.querySelector<HTMLElement>('.navigation-panel .navigation-close')?.focus();
+  else if(companionOpen)document.querySelector<HTMLElement>('.mobile-guide-close')?.focus();
   else if(focusReturnRef.current){focusReturnRef.current.focus();focusReturnRef.current=null;}
- },[modal,mobile]);
+ },[modal,mobile,companionOpen]);
  const open=(p:RecordPage,item?:Item)=>{focusReturnRef.current=document.activeElement as HTMLElement|null;setEditing(item||null);setModal(p)};
  const openPlanner=(date:string)=>{setPlannerDate(date);open('Planner')};
  const remove=(p:RecordPage,item:Item)=>{setData(d=>removeWorkspaceRecord(d,p,item.id));setToast('Deleted')};
@@ -94,6 +97,8 @@ function App(){
  {page==='Reports'&&<SystemReports data={data}/>}
  {page==='Settings'&&<SettingsSecurity data={data} storageHealthy={storageHealthy} notificationAccess={notificationAccess} onRequestNotifications={async()=>{const access=await requestNotificationAccess();setNotificationAccess(access);if(access==='granted'){sendSystemNotification('ASTERIA notifications enabled','ASTERIA can now show browser notifications.');setToast('Notifications enabled')}else if(access==='denied')setToast('Notifications are blocked in browser settings')}} onRestore={(restored,warning)=>{const result=restoreAppData(restored);if(!result.ok){setToast(result.error);return;}setPersistenceReady(true);setData(result.value as Data);setToast(warning||'Backup restored successfully')}} onReset={()=>{const result=clearStoredAppData();if(!result.ok){setToast(result.error);return;}resetPersistence();setPersistenceReady(true);setData({...blank});setToast('Local data reset')}}/>}
  </Suspense></div><footer>ASTERIA · PRIVATE · LOCAL-FIRST</footer></main><InsightRail data={data} onNavigate={setPage}/></div></div>
+ <MobileDock page={page} onNavigate={setPage} onMore={()=>setMobile(true)} onGuide={()=>setCompanionOpen(true)}/>
+ {companionOpen&&<div className="mobile-guide-layer" role="presentation" onClick={()=>setCompanionOpen(false)}><section className="mobile-guide-sheet" role="dialog" aria-modal="true" aria-label="ASTERIA companion" onClick={event=>event.stopPropagation()}><div className="mobile-guide-sheet-heading"><div><span>✧</span><div><b>ASTERIA COMPANION</b><small>YOUR PERSONAL GUIDE</small></div></div><button className="mobile-guide-close" aria-label="Close companion" onClick={()=>setCompanionOpen(false)}>×</button></div><InsightRail data={data} onNavigate={next=>{setPage(next);setCompanionOpen(false)}}/></section></div>}
  {modal&&<RecordModal page={modal} title={labels[modal]||modal} initial={editing} defaultDate={plannerDate} close={()=>{setModal(null);setEditing(null)}} save={f=>save(modal,f)}/>}
  {toast&&<div className="toast">✓　{toast}</div>}
 
