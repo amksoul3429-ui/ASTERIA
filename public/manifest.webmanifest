@@ -2,7 +2,7 @@
   "id": "./",
   "name": "ASTERIA — Personal Intelligence System",
   "short_name": "ASTERIA",
-  "description": "Explore anything. Understand everything.",
+  "description": "A personal system for evolution, knowledge, discipline, independence and mastery.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -14,7 +14,13 @@
       "src": "asteria-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ]
 }
