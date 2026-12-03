@@ -9,6 +9,7 @@ const companions = ["auren","kaien","lucan","zayden","renji","xavian","mira","el
 test("all twelve supplied companion faces map to the integrated WebP sprite", () => {
   assert.equal(sprite.subarray(0, 4).toString("ascii"), "RIFF");
   assert.equal(sprite.subarray(8, 12).toString("ascii"), "WEBP");
+  assert.match(component, /import\.meta\.env\.BASE_URL/);
   assert.match(component, /companion-portraits\.webp/);
   for (const id of companions) assert.match(component, new RegExp(id + ":\\{row:"));
 });
