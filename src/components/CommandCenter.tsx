@@ -1,4 +1,4 @@
-import {ArrowUpRight,BookOpen,Check,CheckCircle2,Flame,Heart,Target,Trophy,Zap,Compass,GraduationCap,Video,Sparkles,NotebookPen,ChartNoAxesCombined,Wallet,CalendarDays} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Check,CheckCircle2,Flame,Heart,Target,Trophy,Zap,Compass,GraduationCap,Video,Sparkles,NotebookPen,BarChart3,Wallet,CalendarDays} from 'lucide-react';
 import type {Page} from '../core/navigation';
 
 type Item={id:string;title:string;created:string;[key:string]:any};
