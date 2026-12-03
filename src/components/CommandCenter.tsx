@@ -10,7 +10,7 @@ const prettyDate=(date:Date)=>new Intl.DateTimeFormat(undefined,{weekday:'long',
 export default function CommandCenter({data,level,xpIntoLevel,onOpen,onNavigate,onToggleTask}:Props){
  const now=new Date(),today=dateKey(now),tasks=data.tasks.filter(t=>t.date===today),done=tasks.filter(t=>t.done).length;
  const active=data.missions.filter(m=>m.status==='Active'&&!m.done),completed=data.missions.filter(m=>m.done||m.status==='Completed').length;
- const progress=Math.min(100,Math.max(0,xpIntoLevel/20));
+ const progress=Math.min(100,Math.max(0,xpIntoLevel/5));
  const daily=tasks.length?Math.round(done/tasks.length*100):0;
  const learning=data.knowledge.filter(k=>k.done).length;
  const goals=data.goals;
@@ -31,7 +31,7 @@ export default function CommandCenter({data,level,xpIntoLevel,onOpen,onNavigate,
   <section className="mythic-hero"><div className="mythic-hero-compass">✧</div><div className="mythic-hero-copy"><h2>Your path, your becoming</h2><p>Every step you take builds a greater you.</p></div><span className="mythic-hero-coordinate">✦ ASTERIA · PERSONAL INTELLIGENCE</span></section>
   <section className="mythic-top-grid">
    <article className="mythic-panel mythic-xp"><div className="mythic-level-ring" style={{'--ring':progress+'%'} as any}><div><small>Level</small><strong>{String(level).padStart(2,'0')}</strong></div></div><div className="mythic-xp-copy"><b>XP Progress</b><strong>{data.xp.toLocaleString()} / {(Math.floor(data.xp/500)+1)*500} XP</strong><div className="mythic-progress"><i style={{width:progress+'%'}}/></div><small>✦ Next Level: {Math.max(0,500-xpIntoLevel)} XP</small></div></article>
-   <article className="mythic-panel mythic-daily"><div className="mythic-panel-title">Daily Progress</div><div className="mythic-daily-content"><div className="mythic-daily-ring" style={{'--ring':daily+'%'} as any}><b>{daily}%</b></div><ul><li><CheckCircle2/> Complete {Math.max(0,active.length)} missions</li><li><CheckCircle2/> Finish study session</li><li><span/> Achieve daily goal</li></ul></div></article>
+   <article className="mythic-panel mythic-daily"><div className="mythic-panel-title">Daily Progress</div><div className="mythic-daily-content"><div className="mythic-daily-ring" style={{'--ring':daily+'%'} as any}><b>{daily}%</b></div><ul><li><CheckCircle2/> {done} of {tasks.length} tasks completed</li><li><Target/> {active.length} active missions</li><li><BookOpen/> {learning} learning items completed</li></ul></div></article>
    <article className="mythic-panel mythic-focus"><div className="mythic-panel-title">Focus Today</div><div className="mythic-focus-content"><span className="mythic-focus-star">✦</span><div><b>{focusTitle}</b><p>{focusSub}</p><button onClick={()=>focus?onOpen('Planner'):onNavigate('Knowledge')}>Start Focus <ArrowUpRight size={13}/></button></div></div></article>
   </section>
   <section className="mythic-bottom-grid">
