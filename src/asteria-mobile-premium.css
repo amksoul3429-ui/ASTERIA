@@ -1,149 +1,122 @@
-/* ASTERIA mobile layout — restrained, readable, and proportioned for real phones. */
-@media (max-width:800px){
-  html,body,#root{min-width:320px;min-height:100%;overflow-x:hidden}
-  body{background:var(--myth-bg)!important}
-  .asteria-shell{min-height:100dvh;padding-bottom:calc(82px + env(safe-area-inset-bottom));overflow-x:clip}
-  .asteria-layout{display:block!important;width:100%!important;min-height:100dvh!important;max-width:none!important}
-  .asteria-sidebar,.asteria-insight-rail{display:none!important}
-  .asteria-workspace{display:block!important;width:100%!important;min-width:0!important}
-  .asteria-workspace>main{width:100%!important;min-height:100dvh!important}
-  .asteria-workspace .content{width:100%!important;max-width:none!important;margin:0!important;padding:12px 14px 28px!important}
-  .asteria-workspace footer{display:none!important}
+/* ASTERIA mobile: deliberately reflowed for phone widths, with readable type. */
+@media (max-width: 800px) {
+  html, body, #root { min-width: 320px; width: 100%; overflow-x: clip; }
+  body { background: var(--myth-bg) !important; }
+  .asteria-shell { min-height: 100dvh; padding-bottom: calc(86px + env(safe-area-inset-bottom)); overflow-x: clip; }
+  .asteria-layout { display: block !important; width: 100% !important; max-width: none !important; min-height: 100dvh !important; }
+  .asteria-sidebar, .asteria-insight-rail { display: none !important; }
+  .asteria-workspace, .asteria-workspace > main { display: block !important; width: 100% !important; min-width: 0 !important; min-height: 100dvh !important; }
+  .asteria-workspace .content { width: 100% !important; max-width: 760px !important; margin: 0 auto !important; padding: 16px 16px 30px !important; }
+  .asteria-workspace footer { display: none !important; }
 
-  /* Compact top app bar */
-  .asteria-topbar{position:sticky!important;top:0!important;z-index:80!important;height:58px!important;
-    display:flex!important;align-items:center!important;gap:9px!important;padding:0 12px!important;
-    background:color-mix(in srgb,var(--myth-bg) 92%,transparent)!important;
-    border-bottom:1px solid var(--myth-line)!important;backdrop-filter:blur(18px)!important}
-  .asteria-topbar .hamb{width:36px!important;height:36px!important;flex:0 0 36px!important;display:grid!important;place-items:center!important;
-    border:1px solid var(--myth-line)!important;border-radius:11px!important;background:var(--myth-panel)!important;color:var(--myth-text)!important}
-  .asteria-breadcrumb{display:flex!important;flex:1 1 auto!important;min-width:0!important;gap:5px!important;align-items:center!important;overflow:hidden!important}
-  .asteria-breadcrumb span{font:700 14px Georgia,serif!important;letter-spacing:2px!important;color:var(--myth-gold)!important}
-  .asteria-breadcrumb b{color:var(--myth-muted)!important}
-  .asteria-breadcrumb strong{font-size:8px!important;letter-spacing:1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  .asteria-global-search{width:36px!important;min-width:36px!important;height:36px!important;flex:0 0 36px!important;justify-content:center!important;padding:0!important}
-  .asteria-global-search input,.asteria-global-search kbd{display:none!important}
-  .asteria-topbar .chips{display:flex!important;flex:0 0 auto!important;gap:5px!important}
-  .asteria-topbar .chips .pwa-action,.asteria-system-online,.asteria-credit-chip{display:none!important}
-  .asteria-topbar .theme-toggle{width:36px!important;height:36px!important;flex:0 0 36px!important;display:grid!important;place-items:center!important;padding:0!important}
-  .asteria-topbar .theme-toggle span{display:none!important}
-  .asteria-level-chip{display:flex!important;align-items:center!important;gap:4px!important;padding:8px!important;border:1px solid var(--myth-line)!important;border-radius:11px!important;font-size:9px!important;white-space:nowrap!important}
+  .asteria-topbar { position: sticky !important; top: 0 !important; z-index: 80 !important; height: 60px !important; display: flex !important; gap: 9px !important; padding: 0 13px !important; background: color-mix(in srgb,var(--myth-bg) 94%,transparent) !important; border-bottom: 1px solid var(--myth-line) !important; backdrop-filter: blur(18px) !important; }
+  .asteria-topbar .hamb, .asteria-topbar .theme-toggle { width: 38px !important; height: 38px !important; flex: 0 0 38px !important; display: grid !important; place-items: center !important; border: 1px solid var(--myth-line) !important; border-radius: 11px !important; background: var(--myth-panel) !important; color: var(--myth-text) !important; }
+  .asteria-breadcrumb { display: flex !important; flex: 1 1 auto !important; min-width: 0 !important; gap: 5px !important; align-items: center !important; overflow: hidden !important; }
+  .asteria-breadcrumb span { font: 700 15px Georgia,serif !important; letter-spacing: 1.5px !important; color: var(--myth-gold) !important; }
+  .asteria-breadcrumb strong { font-size: 11px !important; letter-spacing: .5px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  .asteria-global-search { width: 38px !important; min-width: 38px !important; height: 38px !important; flex: 0 0 38px !important; justify-content: center !important; padding: 0 !important; }
+  .asteria-global-search input, .asteria-global-search kbd { display: none !important; }
+  .asteria-topbar .chips { display: flex !important; flex: 0 0 auto !important; gap: 6px !important; }
+  .asteria-topbar .chips .pwa-action, .asteria-system-online, .asteria-credit-chip { display: none !important; }
+  .asteria-topbar .theme-toggle span { display: none !important; }
+  .asteria-level-chip { display: none !important; }
 
-  /* Command Center */
-  .mythic-dashboard.native-command-center{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important}
-  .mythic-welcome{min-height:68px!important;padding:10px 12px!important;gap:10px!important;border-radius:14px!important;
-    background:linear-gradient(110deg,#15102f,#302052)!important;border:1px solid var(--myth-line)!important}
-  :root[data-theme="light"] .mythic-welcome{background:linear-gradient(110deg,#fff,#eee5fa)!important}
-  .mythic-welcome-mark{width:38px!important;height:38px!important;flex:0 0 38px!important;font-size:24px!important}
-  .mythic-welcome h1{font-size:clamp(17px,4.6vw,21px)!important;line-height:1.2!important}
-  .mythic-welcome p{font-size:9px!important;line-height:1.4!important}
-  .mythic-date{display:none!important}
-  .mythic-hero{display:block!important;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden!important;
-    border-radius:14px!important;background:transparent!important}
-  .mythic-hero .mythic-reference-art{display:block!important;width:100%!important;height:auto!important;max-height:none!important;
-    aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;border-radius:13px!important}
-  :root[data-theme="light"] .mythic-hero{border-color:#c6a2e5!important}
-  :root[data-theme="light"] .mythic-hero .mythic-reference-art{filter:brightness(1.12) saturate(.88)!important}
-  .native-command-strip{display:flex!important;align-items:flex-start!important;gap:8px!important;padding:13px!important;border-radius:14px!important}
-  .native-command-strip>div:first-child{min-width:0!important;gap:5px!important}
-  .native-command-strip>div:first-child>span{font-size:7px!important;letter-spacing:1.1px!important}
-  .native-command-strip b{font-size:17px!important;line-height:1.2!important}
-  .native-command-strip small{font-size:9px!important;line-height:1.45!important}
-  .native-command-date{display:none!important}
+  .mythic-dashboard.native-command-center { display: flex !important; flex-direction: column !important; gap: 16px !important; min-width: 0 !important; }
+  .mythic-welcome { min-height: 82px !important; padding: 14px 15px !important; gap: 12px !important; border-radius: 16px !important; }
+  .mythic-welcome-mark { width: 44px !important; height: 44px !important; flex: 0 0 44px !important; font-size: 27px !important; }
+  .mythic-welcome h1 { font-size: clamp(19px,5vw,24px) !important; line-height: 1.2 !important; }
+  .mythic-welcome p { font-size: 12px !important; line-height: 1.45 !important; }
+  .mythic-date { display: none !important; }
 
-  .mythic-top-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-  .mythic-panel{min-width:0!important;padding:12px!important;border-radius:14px!important}
-  .mythic-xp{grid-column:1/-1!important;min-height:100px!important;gap:12px!important}
-  .mythic-level-ring{width:76px!important;height:76px!important;flex:0 0 76px!important}
-  .mythic-level-ring strong{font-size:25px!important}
-  .mythic-xp-copy{min-width:0!important;gap:6px!important}
-  .mythic-xp-copy>b,.mythic-panel-title{font-size:10px!important}
-  .mythic-xp-copy>strong{font-size:9px!important}
-  .mythic-xp-copy>small{font-size:8px!important}
-  .mythic-daily,.mythic-focus{grid-column:auto!important;min-height:154px!important}
-  .mythic-daily-content{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
-  .mythic-daily-ring{width:52px!important;height:52px!important;flex:0 0 52px!important}
-  .mythic-daily-ring b{font-size:13px!important}
-  .mythic-daily ul{padding:0!important;margin:0!important;gap:5px!important}
-  .mythic-daily li{font-size:8px!important;line-height:1.35!important}
-  .mythic-focus-content{display:flex!important;align-items:flex-start!important;gap:7px!important}
-  .mythic-focus-star{width:32px!important;height:32px!important;flex:0 0 32px!important;font-size:21px!important}
-  .mythic-focus-content>div{min-width:0!important}
-  .mythic-focus-content b{font-size:10px!important;line-height:1.35!important;overflow-wrap:anywhere!important}
-  .mythic-focus-content p{font-size:8px!important;line-height:1.4!important}
-  .mythic-focus-content button{min-height:30px!important;font-size:8px!important}
+  .mythic-hero { display: block !important; min-height: 0 !important; height: auto !important; padding: 0 !important; overflow: hidden !important; border-radius: 15px !important; background: transparent !important; }
+  .mythic-hero .mythic-reference-art { display: block !important; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: auto !important; object-fit: contain !important; border-radius: 14px !important; }
+  .mythic-hero .mythic-light-art { display: none !important; }
+  :root[data-theme="light"] .mythic-hero .mythic-dark-art { display: none !important; }
+  :root[data-theme="light"] .mythic-hero .mythic-light-art { display: block !important; }
 
-  .native-module-section{padding:13px!important;border-radius:15px!important}
-  .native-section-heading{display:flex!important;align-items:flex-start!important;gap:8px!important;margin-bottom:12px!important}
-  .native-section-heading>div{min-width:0!important}
-  .native-section-heading>div>span{font-size:7px!important;letter-spacing:1px!important}
-  .native-section-heading h2{font-size:20px!important;line-height:1.2!important}
-  .native-section-heading p{font-size:9px!important;line-height:1.45!important}
-  .native-section-heading>button{flex:0 0 auto!important;padding:7px!important;font-size:8px!important}
-  .native-module-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
-  .native-module-card{position:relative!important;display:flex!important;min-width:0!important;min-height:118px!important;flex-direction:column!important;
-    align-items:flex-start!important;justify-content:space-between!important;gap:9px!important;padding:11px!important;padding-right:24px!important;
-    border-radius:13px!important}
-  .native-module-icon{width:35px!important;height:35px!important;flex:0 0 35px!important;border-radius:10px!important}
-  .native-module-copy{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
-  .native-module-copy b{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
-  .native-module-copy small{font-size:8px!important;line-height:1.35!important}
-  .native-module-arrow{position:absolute!important;right:8px!important;top:10px!important;width:13px!important;height:13px!important}
+  .native-command-strip { display: flex !important; align-items: flex-start !important; gap: 10px !important; padding: 16px !important; border-radius: 15px !important; }
+  .native-command-strip>div:first-child { min-width: 0 !important; gap: 6px !important; }
+  .native-command-strip>div:first-child>span, .native-section-heading>div>span { font-size: 10px !important; letter-spacing: 1.2px !important; line-height: 1.4 !important; }
+  .native-command-strip b { font-size: 20px !important; line-height: 1.25 !important; }
+  .native-command-strip small { font-size: 12px !important; line-height: 1.5 !important; }
+  .native-command-date { display: none !important; }
 
-  .mythic-bottom-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
-  .mythic-bottom-grid>.mythic-panel{min-height:0!important}
-  .mythic-section-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
-  .mythic-section-title>b{font-size:11px!important}
-  .mythic-section-title button{font-size:8px!important;white-space:nowrap!important}
-  .mythic-mission-row{min-height:44px!important;gap:8px!important;font-size:9px!important}
-  .mythic-mission-row>span:nth-child(2){white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important}
-  .mythic-mission-row>b{font-size:8px!important}
-  .mythic-evolution-row{grid-template-columns:17px 78px minmax(25px,1fr) 28px!important;gap:6px!important;font-size:8px!important}
-  .mythic-milestone-row{grid-template-columns:20px minmax(0,1fr) auto!important;gap:7px!important}
-  .mythic-milestone-row>b,.mythic-milestone-row>strong{font-size:8px!important}
-  .mythic-lower-row{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:13px!important;border-radius:14px!important}
-  .mythic-lower-row>div{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
-  .mythic-lower-row span{font-size:8px!important;line-height:1.4!important}
-  .mythic-lower-row button{min-height:38px!important;justify-content:center!important;font-size:9px!important}
+  .mythic-top-grid { display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; gap: 10px !important; }
+  .mythic-panel { min-width: 0 !important; padding: 14px !important; border-radius: 15px !important; }
+  .mythic-xp { grid-column: 1 / -1 !important; min-height: 112px !important; gap: 14px !important; }
+  .mythic-level-ring { width: 82px !important; height: 82px !important; flex: 0 0 82px !important; }
+  .mythic-level-ring strong { font-size: 28px !important; }
+  .mythic-xp-copy { min-width: 0 !important; gap: 7px !important; }
+  .mythic-xp-copy>b, .mythic-panel-title { font-size: 13px !important; }
+  .mythic-xp-copy>strong { font-size: 12px !important; }
+  .mythic-xp-copy>small { font-size: 11px !important; }
+  .mythic-daily, .mythic-focus { min-height: 0 !important; }
+  .mythic-daily-content { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 10px !important; }
+  .mythic-daily-ring { width: 60px !important; height: 60px !important; flex: 0 0 60px !important; }
+  .mythic-daily-ring b { font-size: 15px !important; }
+  .mythic-daily ul { padding: 0 !important; margin: 0 !important; gap: 7px !important; }
+  .mythic-daily li { font-size: 11px !important; line-height: 1.4 !important; }
+  .mythic-focus-content { display: flex !important; align-items: flex-start !important; gap: 10px !important; }
+  .mythic-focus-star { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; font-size: 25px !important; }
+  .mythic-focus-content>div { min-width: 0 !important; }
+  .mythic-focus-content b { font-size: 13px !important; line-height: 1.4 !important; overflow-wrap: anywhere !important; }
+  .mythic-focus-content p { font-size: 11px !important; line-height: 1.45 !important; }
+  .mythic-focus-content button { min-height: 36px !important; font-size: 11px !important; }
 
-  /* App dock */
-  .asteria-mobile-dock{position:fixed!important;z-index:120!important;left:10px!important;right:10px!important;
-    bottom:calc(8px + env(safe-area-inset-bottom))!important;min-height:65px!important;
-    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;gap:2px!important;
-    padding:6px 5px!important;border:1px solid rgba(194,165,235,.28)!important;border-radius:20px!important;
-    background:color-mix(in srgb,var(--myth-panel) 92%,transparent)!important;
-    box-shadow:0 10px 30px rgba(0,0,0,.26)!important;backdrop-filter:blur(20px) saturate(145%)!important}
-  .asteria-mobile-dock button{min-width:0!important;min-height:48px!important;display:flex!important;flex-direction:column!important;
-    align-items:center!important;justify-content:center!important;gap:4px!important;padding:3px 1px!important;
-    border:0!important;border-radius:13px!important;background:transparent!important;color:var(--myth-muted)!important}
-  .asteria-mobile-dock button svg{width:18px!important;height:18px!important}
-  .asteria-mobile-dock button span{font-size:8px!important;font-weight:650!important;letter-spacing:0!important}
-  .asteria-mobile-dock button.active{color:var(--myth-gold)!important;background:rgba(153,111,207,.14)!important}
-  .asteria-mobile-dock .dock-guide>span{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;
-    margin-top:-20px!important;border:1px solid rgba(240,212,154,.65)!important;border-radius:14px!important;
-    background:radial-gradient(circle at 35% 25%,#e8d4ff,#9c70ca 48%,#32204f 100%)!important;
-    color:white!important;box-shadow:0 5px 16px rgba(130,82,190,.3)!important}
-  .asteria-mobile-dock .dock-guide>span svg{width:20px!important;height:20px!important}
-  .asteria-mobile-dock .dock-guide small{font-size:7px!important;letter-spacing:.7px!important;color:var(--myth-gold)!important}
-  .navigation-layer{z-index:150!important}
-  .navigation-panel{width:min(340px,88vw)!important}
-  .toast{bottom:calc(82px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px)!important}
-  .backdrop,.modal-backdrop{align-items:flex-end!important;padding:8px!important}
-  .backdrop .modal,.modal-backdrop .modal{width:100%!important;max-height:88dvh!important;border-radius:20px 20px 12px 12px!important;
-    padding:18px!important;padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+  .native-module-section { padding: 16px !important; border-radius: 16px !important; }
+  .native-section-heading { display: flex !important; align-items: flex-start !important; gap: 10px !important; margin-bottom: 14px !important; }
+  .native-section-heading>div { min-width: 0 !important; }
+  .native-section-heading h2 { font-size: 23px !important; line-height: 1.2 !important; }
+  .native-section-heading p { font-size: 12px !important; line-height: 1.5 !important; }
+  .native-section-heading>button { flex: 0 0 auto !important; padding: 9px 10px !important; font-size: 10px !important; }
+  .native-module-grid { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px !important; }
+  .native-module-card { position: relative !important; display: flex !important; min-width: 0 !important; min-height: 138px !important; flex-direction: column !important; align-items: flex-start !important; justify-content: space-between !important; gap: 12px !important; padding: 13px !important; padding-right: 28px !important; border-radius: 14px !important; }
+  .native-module-icon { width: 42px !important; height: 42px !important; flex: 0 0 42px !important; border-radius: 12px !important; }
+  .native-module-copy { display: flex !important; flex-direction: column !important; gap: 5px !important; min-width: 0 !important; }
+  .native-module-copy b { font-size: 12px !important; line-height: 1.35 !important; overflow-wrap: anywhere !important; }
+  .native-module-copy small { font-size: 11px !important; line-height: 1.4 !important; }
+  .native-module-arrow { display: block !important; position: absolute !important; right: 9px !important; top: 12px !important; width: 15px !important; height: 15px !important; }
+
+  .mythic-bottom-grid { display: grid !important; grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+  .mythic-bottom-grid>.mythic-panel { min-height: 0 !important; }
+  .mythic-section-title { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; }
+  .mythic-section-title>b { font-size: 14px !important; }
+  .mythic-section-title button { font-size: 11px !important; white-space: nowrap !important; }
+  .mythic-mission-row { min-height: 48px !important; gap: 10px !important; font-size: 12px !important; }
+  .mythic-mission-row>span:nth-child(2) { white-space: normal !important; overflow-wrap: anywhere !important; line-height: 1.4 !important; }
+  .mythic-mission-row>b { font-size: 10px !important; }
+  .mythic-evolution-row { grid-template-columns: 18px 86px minmax(25px,1fr) 32px !important; gap: 7px !important; font-size: 11px !important; }
+  .mythic-milestone-row { grid-template-columns: 22px minmax(0,1fr) auto !important; gap: 8px !important; padding: 11px 0 !important; }
+  .mythic-milestone-row>b, .mythic-milestone-row>strong { font-size: 11px !important; }
+  .mythic-lower-row { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 12px !important; padding: 15px !important; border-radius: 15px !important; }
+  .mythic-lower-row>div { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .mythic-lower-row span { font-size: 11px !important; line-height: 1.45 !important; }
+  .mythic-lower-row button { min-height: 42px !important; justify-content: center !important; font-size: 12px !important; }
+
+  .asteria-mobile-dock { position: fixed !important; z-index: 120 !important; left: 10px !important; right: 10px !important; bottom: calc(8px + env(safe-area-inset-bottom)) !important; min-height: 68px !important; display: grid !important; grid-template-columns: repeat(5,minmax(0,1fr)) !important; align-items: center !important; gap: 3px !important; padding: 7px 5px !important; border: 1px solid rgba(194,165,235,.32) !important; border-radius: 20px !important; background: color-mix(in srgb,var(--myth-panel) 94%,transparent) !important; box-shadow: 0 10px 30px rgba(0,0,0,.25) !important; backdrop-filter: blur(18px) !important; }
+  .asteria-mobile-dock button { min-width: 0 !important; min-height: 49px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 5px !important; padding: 3px 1px !important; border: 0 !important; border-radius: 12px !important; background: transparent !important; color: var(--myth-muted) !important; }
+  .asteria-mobile-dock button svg { width: 19px !important; height: 19px !important; }
+  .asteria-mobile-dock button span { font-size: 10px !important; font-weight: 650 !important; }
+  .asteria-mobile-dock button.active { color: var(--myth-gold) !important; background: rgba(153,111,207,.14) !important; }
+  .asteria-mobile-dock .dock-guide>span { width: 43px !important; height: 43px !important; display: grid !important; place-items: center !important; margin-top: -18px !important; border: 1px solid rgba(240,212,154,.7) !important; border-radius: 14px !important; background: radial-gradient(circle at 35% 25%,#e8d4ff,#9c70ca 48%,#32204f) !important; color: white !important; box-shadow: 0 5px 16px rgba(130,82,190,.3) !important; }
+  .asteria-mobile-dock .dock-guide small { font-size: 9px !important; letter-spacing: .7px !important; color: var(--myth-gold) !important; }
+  .navigation-layer { z-index: 150 !important; }
+  .navigation-panel { width: min(340px,88vw) !important; }
+  .toast { bottom: calc(86px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 24px) !important; }
+  .backdrop, .modal-backdrop { align-items: flex-end !important; padding: 8px !important; }
+  .backdrop .modal, .modal-backdrop .modal { width: 100% !important; max-height: 88dvh !important; border-radius: 20px 20px 12px 12px !important; padding: 18px !important; padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important; }
 }
-@media(max-width:390px){
-  .asteria-workspace .content{padding-inline:10px!important}
-  .asteria-topbar{gap:7px!important;padding-inline:9px!important}
-  .asteria-breadcrumb span{font-size:12px!important;letter-spacing:1.5px!important}
-  .asteria-breadcrumb strong{font-size:7px!important}
-  .mythic-top-grid{gap:7px!important}
-  .mythic-panel{padding:10px!important}
-  .mythic-daily,.mythic-focus{min-height:146px!important}
-  .native-module-card{min-height:112px!important;padding:9px!important;padding-right:22px!important}
-  .native-module-copy b{font-size:9px!important}
-  .native-module-copy small{font-size:7px!important}
-  .native-section-heading>button{font-size:7px!important;padding:6px!important}
-  .asteria-mobile-dock{left:7px!important;right:7px!important}
+@media (max-width: 390px) {
+  .asteria-workspace .content { padding-inline: 11px !important; }
+  .mythic-top-grid { grid-template-columns: 1fr !important; }
+  .mythic-xp, .mythic-focus { grid-column: 1 !important; }
+  .mythic-daily-content { flex-direction: row !important; align-items: center !important; }
+  .native-section-heading { display: block !important; }
+  .native-section-heading>button { margin-top: 10px !important; }
+  .native-module-grid { grid-template-columns: 1fr !important; }
+  .native-module-card { min-height: 104px !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; }
+  .native-module-copy b { font-size: 13px !important; }
+  .native-module-copy small { font-size: 11px !important; }
+  .asteria-mobile-dock { left: 7px !important; right: 7px !important; }
 }
-@media(prefers-reduced-motion:reduce){.asteria-mobile-dock,.native-module-card{transition:none!important}}
+@media (prefers-reduced-motion: reduce) { .native-module-card { transition: none !important; } }
