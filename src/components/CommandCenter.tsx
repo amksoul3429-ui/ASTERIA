@@ -1,4 +1,4 @@
-import {Activity,ArrowUpRight,BookOpen,CalendarDays,Check,ChevronRight,Clock3,Compass,Flame,Plus,Shield,Target,Trophy,Wallet,Zap} from 'lucide-react';
+import {Activity,ArrowUpRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,Flame,Shield,Target,Trophy,Wallet,Zap} from 'lucide-react';
 
 type Item={id:string;title:string;created:string;[key:string]:any};
 type Data={missions:Item[];tasks:Item[];goals:Item[];knowledge:Item[];rewards:Item[];journal:Item[];xp:number;credits:number};
