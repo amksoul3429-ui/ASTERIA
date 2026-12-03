@@ -1,4 +1,4 @@
-import {BookOpen,Compass,Ellipsis,Home,Sparkles,Target} from 'lucide-react';
+import {BookOpen,Ellipsis,Home,Sparkles,Target} from 'lucide-react';
 import type {Page} from '../core/navigation';
 type Props={page:Page;onNavigate:(page:Page)=>void;onMore:()=>void;onGuide:()=>void};
 export default function MobileDock({page,onNavigate,onMore,onGuide}:Props){
