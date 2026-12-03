@@ -1,4 +1,4 @@
-import {ArrowUpRight,BookOpen,CalendarDays,Check,CheckCircle2,Clock3,Flame,Heart,Play,Sparkles,Target,Trophy,Zap} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Check,CheckCircle2,Flame,Heart,Target,Trophy,Zap} from 'lucide-react';
 
 type Item={id:string;title:string;created:string;[key:string]:any};
 type Data={missions:Item[];tasks:Item[];goals:Item[];knowledge:Item[];rewards:Item[];journal:Item[];xp:number;credits:number;evolution?:Item[]};
@@ -25,7 +25,7 @@ export default function CommandCenter({data,level,xpIntoLevel,onOpen,onNavigate,
  const focus=tasks.find(t=>!t.done)||data.missions.find(m=>m.status==='Active'&&!m.done);
  const focusTitle=focus?.title||'Deep Learning';
  const focusSub=focus?(focus.category||'YOUR NEXT ACTION'):'Build new knowledge and unlock your potential.';
- const missions=active.slice(0,3);
+ const missions=(tasks.length?tasks:active).slice(0,3);
  return <div className="mythic-dashboard">
   <div className="mythic-welcome"><div className="mythic-welcome-mark">✧</div><div><h1>Good {now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, Explorer</h1><p>Dream bigger. Grow stronger. Achieve more.</p></div><span className="mythic-date">{prettyDate(now)}</span></div>
   <section className="mythic-hero"><div className="mythic-hero-compass">✧</div><div className="mythic-hero-copy"><h2>Your path, your becoming</h2><p>Every step you take builds a greater you.</p></div><span className="mythic-hero-coordinate">✦ ASTERIA · PERSONAL INTELLIGENCE</span></section>
@@ -35,7 +35,7 @@ export default function CommandCenter({data,level,xpIntoLevel,onOpen,onNavigate,
    <article className="mythic-panel mythic-focus"><div className="mythic-panel-title">Focus Today</div><div className="mythic-focus-content"><span className="mythic-focus-star">✦</span><div><b>{focusTitle}</b><p>{focusSub}</p><button onClick={()=>focus?onOpen('Planner'):onNavigate('Knowledge')}>Start Focus <ArrowUpRight size={13}/></button></div></div></article>
   </section>
   <section className="mythic-bottom-grid">
-   <article className="mythic-panel mythic-list-panel"><div className="mythic-section-title"><b>Today's Missions</b><button onClick={()=>onNavigate('Missions')}>View All <ArrowUpRight size={13}/></button></div>{missions.length?missions.map((m,i)=><div className="mythic-mission-row" key={m.id}><span className="mythic-mission-icon">{i===0?'✦':i===1?'▣':'♡'}</span><span>{m.title}</span><b>+{m.xp||0} XP</b></div>):<div className="mythic-empty"><span>✧</span><p>No active missions yet.</p><button onClick={()=>onOpen('Missions')}>Create a mission</button></div>}</article>
+   <article className="mythic-panel mythic-list-panel"><div className="mythic-section-title"><b>Today's Missions</b><button onClick={()=>onNavigate('Missions')}>View All <ArrowUpRight size={13}/></button></div>{missions.length?missions.map((m,i)=><button type="button" className="mythic-mission-row" key={m.id} onClick={()=>tasks.length&&onToggleTask(m.id)}><span className="mythic-mission-icon">{m.done?<Check size={12}/>:i===0?'✦':i===1?'▣':'♡'}</span><span>{m.title}</span><b>{tasks.length?(m.done?'DONE':'TODAY'):('+'+(m.xp||0)+' XP')}</b></button>):<div className="mythic-empty"><span>✧</span><p>No active missions yet.</p><button onClick={()=>onOpen('Missions')}>Create a mission</button></div>}</article>
    <article className="mythic-panel mythic-evolution"><div className="mythic-section-title"><b>Personal Evolution</b><button onClick={()=>onNavigate('Dream Life')}>View Details <ArrowUpRight size={13}/></button></div>{evolution.map(({name,value,icon:Icon})=><div className="mythic-evolution-row" key={name}><Icon/><span>{name}</span><div><i style={{width:value+'%'}}/></div><b>{value}%</b></div>)}</article>
    <article className="mythic-panel mythic-milestones"><div className="mythic-section-title"><b>Upcoming Milestones</b><button onClick={()=>onNavigate('Dream Life')}>View All <ArrowUpRight size={13}/></button></div>{upcoming.length?upcoming.map((m,i)=><div className="mythic-milestone-row" key={m.id}><span>{i===0?'✦':i===1?'▣':'♜'}</span><b>{m.title}</b><strong>{m.reward?m.reward.toLocaleString()+' XP':dayOffset(m.date)===0?'TODAY':dayOffset(m.date)+' DAYS'}</strong></div>):<div className="mythic-empty"><span>✧</span><p>Your next milestone is waiting.</p><button onClick={()=>onOpen('Missions')}>Set a milestone</button></div>}</article>
   </section>
