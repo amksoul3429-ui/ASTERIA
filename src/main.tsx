@@ -21,3 +21,5 @@ import './asteria-mythic-reference.css';
 import './asteria-native-mobile.css';
 
 import './asteria-mobile-premium.css';
+
+import './asteria-light-theme-finish.css';
