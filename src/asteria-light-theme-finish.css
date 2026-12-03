@@ -1,0 +1,95 @@
+/* ASTERIA unified light theme layer — imported last; dark theme is untouched. */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --myth-bg:#f6f2fb;--myth-panel:#fff;--myth-panel2:#f7f3fc;--myth-line:#e2d9ed;--myth-gold:#8a5b22;--myth-violet:#6940a5;--myth-text:#211a2d;--myth-muted:#5e566b;
+ --a-bg:#f6f2fb;--a-surface:#fff;--a-surface2:#f2edf8;--a-border:#e2d9ed;--a-text:#211a2d;--a-muted:#5e566b;
+ --cel-bg:#f6f2fb;--cel-bg2:#f0eaf7;--cel-surface:#fff;--cel-surface2:#f5f0fa;--cel-border:#e2d9ed;--cel-text:#211a2d;--cel-muted:#5e566b;--cel-soft:#766d82;--cel-violet:#6940a5;--cel-cyan:#287f87;--cel-shadow:0 12px 32px rgba(52,35,75,.08);
+ --asteria-bg:#f6f2fb;--asteria-surface:#fff;--asteria-surface-raised:#f5f0fa;--asteria-border:#e2d9ed;--asteria-text:#211a2d;--asteria-muted:#5e566b;--asteria-accent:#6940a5;--asteria-accent-soft:#eee6f7
+}
+:root[data-theme="light"] body,:root[data-theme="light"] #root,:root[data-theme="light"] .asteria-shell{background:radial-gradient(ellipse at 8% 0%,rgba(185,157,218,.17),transparent 38%),radial-gradient(ellipse at 94% 88%,rgba(214,194,230,.2),transparent 35%),#f6f2fb!important;color:#211a2d!important}
+:root[data-theme="light"] .asteria-layout,:root[data-theme="light"] .asteria-workspace,:root[data-theme="light"] .asteria-workspace>main,:root[data-theme="light"] .asteria-workspace .content{background:transparent!important;color:#211a2d!important}
+/* Sidebar */
+:root[data-theme="light"] .asteria-sidebar{background:linear-gradient(180deg,#fff,#f7f2fb)!important;border-right:1px solid #e2d9ed!important;box-shadow:5px 0 24px rgba(58,39,78,.035)}
+:root[data-theme="light"] .asteria-brand b{color:#4f3471!important}
+:root[data-theme="light"] .asteria-brand small,:root[data-theme="light"] .asteria-nav-group>small,:root[data-theme="light"] .asteria-profile small,:root[data-theme="light"] .asteria-sidebar-bottom,:root[data-theme="light"] .asteria-sidebar-foot{color:#71677e!important}
+:root[data-theme="light"] .asteria-profile{background:linear-gradient(115deg,#f3eafa,#fff8ed)!important;border-color:#e2d5ed!important;color:#292037!important}
+:root[data-theme="light"] .asteria-nav-item{color:#554b63!important;background:transparent!important;border-color:transparent!important}
+:root[data-theme="light"] .asteria-nav-item:hover{background:#f0e9f7!important;color:#342346!important}
+:root[data-theme="light"] .asteria-nav-item.active{background:linear-gradient(100deg,#eee3f8,#e7daf3)!important;border-color:#d6c4e8!important;color:#40275c!important;box-shadow:inset 3px 0 #8054ad!important}
+:root[data-theme="light"] .asteria-nav-item.active svg{color:#754a9e!important}
+/* Header */
+:root[data-theme="light"] .asteria-topbar{background:rgba(255,253,255,.96)!important;border-bottom:1px solid #e5ddeb!important;color:#62596c!important;box-shadow:0 4px 18px rgba(58,39,78,.035)}
+:root[data-theme="light"] .asteria-breadcrumb,:root[data-theme="light"] .asteria-breadcrumb strong{color:#34283f!important}
+:root[data-theme="light"] .asteria-breadcrumb span{color:#8061a1!important}
+:root[data-theme="light"] .asteria-global-search{background:#fff!important;border:1px solid #ded4e8!important;color:#665b70!important;box-shadow:0 2px 8px rgba(52,35,75,.035)}
+:root[data-theme="light"] .asteria-global-search input{color:#292037!important}
+:root[data-theme="light"] .asteria-global-search input::placeholder{color:#81778b!important}
+:root[data-theme="light"] .asteria-topbar .chips>i,:root[data-theme="light"] .asteria-credit-chip,:root[data-theme="light"] .asteria-level-chip,:root[data-theme="light"] .asteria-topbar .theme-toggle{background:#fff!important;border-color:#e1d8e9!important;color:#4e4260!important}
+/* Dashboard */
+:root[data-theme="light"] .mythic-welcome{background:linear-gradient(110deg,rgba(255,255,255,.97),rgba(248,241,252,.92))!important;border-color:#e2d7ec!important;box-shadow:0 8px 22px rgba(57,38,79,.055)!important}
+:root[data-theme="light"] .mythic-welcome h1{color:#2b2038!important}
+:root[data-theme="light"] .mythic-welcome p{color:#655a70!important}
+:root[data-theme="light"] .mythic-welcome-mark{background:radial-gradient(circle at 35% 30%,#f5e5bf,#a77bc7 66%,#62417d)!important;color:#fff!important}
+:root[data-theme="light"] .mythic-hero{border-color:#d9c7e9!important;box-shadow:0 8px 24px rgba(57,38,79,.08)!important}
+:root[data-theme="light"] .native-command-strip,:root[data-theme="light"] .native-module-section,:root[data-theme="light"] .mythic-panel,:root[data-theme="light"] .native-module-card,:root[data-theme="light"] .mythic-lower-row{background:#fff!important;border-color:#e2d9ed!important;color:#292037!important;box-shadow:0 7px 22px rgba(57,38,79,.045)!important}
+:root[data-theme="light"] .native-command-strip>div:first-child>span,:root[data-theme="light"] .native-section-heading>div>span{color:#795398!important}
+:root[data-theme="light"] .native-command-strip b,:root[data-theme="light"] .native-section-heading h2,:root[data-theme="light"] .native-module-copy b,:root[data-theme="light"] .mythic-panel-title,:root[data-theme="light"] .mythic-section-title>b,:root[data-theme="light"] .mythic-xp-copy>b,:root[data-theme="light"] .mythic-xp-copy>strong,:root[data-theme="light"] .mythic-focus-content b,:root[data-theme="light"] .mythic-level-ring strong,:root[data-theme="light"] .mythic-daily-ring b,:root[data-theme="light"] .mythic-evolution-row>b{color:#292037!important}
+:root[data-theme="light"] .native-command-strip small,:root[data-theme="light"] .native-command-date,:root[data-theme="light"] .native-section-heading p,:root[data-theme="light"] .native-module-copy small,:root[data-theme="light"] .mythic-xp-copy>small,:root[data-theme="light"] .mythic-daily li,:root[data-theme="light"] .mythic-focus-content p,:root[data-theme="light"] .mythic-mission-row,:root[data-theme="light"] .mythic-evolution-row,:root[data-theme="light"] .mythic-milestone-row>b,:root[data-theme="light"] .mythic-lower-row span{color:#62596d!important}
+:root[data-theme="light"] .mythic-level-ring:before,:root[data-theme="light"] .mythic-daily-ring:before{background:#fff!important}
+:root[data-theme="light"] .mythic-progress,:root[data-theme="light"] .mythic-evolution-row>div{background:#eee7f3!important}
+:root[data-theme="light"] .native-module-card:hover{background:#fbf7fd!important;border-color:#cbb5df!important}
+:root[data-theme="light"] .native-module-icon{background:#f3edf8!important;border-color:#e2d6ed!important;color:#795398!important}
+:root[data-theme="light"] .native-section-heading>button,:root[data-theme="light"] .mythic-section-title button,:root[data-theme="light"] .mythic-lower-row button{color:#69408e!important}
+:root[data-theme="light"] .mythic-mission-row{border-bottom-color:#eee7f2!important}
+:root[data-theme="light"] .mythic-mission-row:hover{background:#faf6fc!important}
+:root[data-theme="light"] .mythic-mission-icon{background:#f1e9f7!important;color:#795398!important}
+:root[data-theme="light"] .mythic-focus-star{background:radial-gradient(circle,#f6e7c6,#b48bcf 72%,#80609b)!important;color:#fff!important}
+:root[data-theme="light"] .mythic-focus-content button,:root[data-theme="light"] .mythic-empty button{background:#704a94!important;border-color:#704a94!important;color:#fff!important}
+:root[data-theme="light"] .mythic-empty{color:#62596d!important}
+:root[data-theme="light"] .mythic-milestone-row{border-bottom-color:#eee7f2!important}
+:root[data-theme="light"] .mythic-milestone-row>span{background:#f7f0e5!important;color:#8a5b22!important}
+:root[data-theme="light"] .mythic-milestone-row>strong{color:#805a2d!important}
+/* Companion rail */
+:root[data-theme="light"] .asteria-insight-rail{background:linear-gradient(180deg,#fff,#f8f3fb)!important;border-left:1px solid #e2d9ed!important}
+:root[data-theme="light"] .asteria-companion-card,:root[data-theme="light"] .asteria-insight-card,:root[data-theme="light"] .asteria-privacy-card{background:#fff!important;border:1px solid #e2d9ed!important;color:#292037!important;box-shadow:0 7px 22px rgba(57,38,79,.055)!important}
+:root[data-theme="light"] .asteria-rail-heading b,:root[data-theme="light"] .asteria-privacy-card b,:root[data-theme="light"] .asteria-insight-card p{color:#30243d!important}
+:root[data-theme="light"] .asteria-rail-heading small,:root[data-theme="light"] .asteria-guide-disclaimer,:root[data-theme="light"] .asteria-privacy-card small,:root[data-theme="light"] .asteria-rail-footer{color:#70657c!important}
+:root[data-theme="light"] .asteria-guide-message{background:#f6f0fa!important;border:1px solid #e8dced!important}
+:root[data-theme="light"] .asteria-guide-message p{color:#43364f!important;font-size:12px!important}
+:root[data-theme="light"] .asteria-guide-message small{color:#76578f!important}
+:root[data-theme="light"] .asteria-suggestions button{background:#f2eaf8!important;border:1px solid #e0d1ec!important;color:#49335f!important}
+:root[data-theme="light"] .asteria-suggestions button:hover{background:#e9ddf3!important}
+:root[data-theme="light"] .asteria-insight-card>p{color:#554a61!important;font-size:12px!important}
+:root[data-theme="light"] .asteria-insight-metrics small{color:#71667d!important}
+:root[data-theme="light"] .asteria-insight-metrics b{color:#342641!important}
+:root[data-theme="light"] .asteria-rail-link{color:#69408e!important}
+:root[data-theme="light"] .mythic-companion-portrait{border-color:#ddcfe8!important;background:linear-gradient(145deg,#eee4f5,#d9c6e8)!important}
+:root[data-theme="light"] .mythic-online-label{color:#fff!important;background:rgba(36,27,48,.72)!important;padding:5px 8px!important;border-radius:20px!important}
+/* Common surfaces, forms and dialogs */
+:root[data-theme="light"] .panel,:root[data-theme="light"] .stat,:root[data-theme="light"] .record,:root[data-theme="light"] .operator,:root[data-theme="light"] .modal,:root[data-theme="light"] .navigation-panel{background:#fff!important;border-color:#e2d9ed!important;color:#292037!important}
+:root[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),:root[data-theme="light"] textarea,:root[data-theme="light"] select{background-color:#fff!important;border-color:#d9cfe3!important;color:#292037!important}
+:root[data-theme="light"] input::placeholder,:root[data-theme="light"] textarea::placeholder{color:#82788d!important;opacity:1}
+:root[data-theme="light"] label{color:#51465f}
+:root[data-theme="light"] table th{color:#51445f}
+:root[data-theme="light"] table td{color:#4d4358;border-color:#eee7f2}
+:root[data-theme="light"] .secondary,:root[data-theme="light"] .actions button,:root[data-theme="light"] .modalhead>button{background:#f3eef8!important;border-color:#e1d7e9!important;color:#49385b!important}
+:root[data-theme="light"] .primary{color:#fff!important}
+:root[data-theme="light"] .danger{color:#922d48!important}
+:root[data-theme="light"] .navigation-layer{background:rgba(40,29,52,.38)!important}
+:root[data-theme="light"] .navigation-brand{color:#30243d!important}
+:root[data-theme="light"] .navigation-operator{background:#f5eff9!important;border-color:#e2d9ed!important}
+:root[data-theme="light"] .navigation-operator b{color:#30243d!important}
+:root[data-theme="light"] .navigation-operator small,:root[data-theme="light"] .navigation-item{color:#5e536b!important}
+:root[data-theme="light"] .navigation-item.active{background:#eee5f6!important;border-color:#dfd0eb!important;color:#3c2852!important}
+:root[data-theme="light"] .navigation-close{background:#f4eef8!important;border-color:#e1d7e9!important;color:#463655!important}
+/* Keep module workspace text and cards from inheriting dark surfaces */
+:root[data-theme="light"] .daily-planner,:root[data-theme="light"] .dream,:root[data-theme="light"] .mission-control,:root[data-theme="light"] .evolution,:root[data-theme="light"] .journal,:root[data-theme="light"] .sr-wrap,:root[data-theme="light"] .video-studio,:root[data-theme="light"] .ss-wrap,:root[data-theme="light"] .ra-page,:root[data-theme="light"] .km{color:#292037!important}
+:root[data-theme="light"] .dp-calendar,:root[data-theme="light"] .dp-summary article,:root[data-theme="light"] .dp-progress,:root[data-theme="light"] .dp-filter-row,:root[data-theme="light"] .dp-task,:root[data-theme="light"] .dp-week button,:root[data-theme="light"] .dp-month-grid button,:root[data-theme="light"] .dream-stats>div,:root[data-theme="light"] .dream-overview,:root[data-theme="light"] .dream-card,:root[data-theme="light"] .mission-summary article,:root[data-theme="light"] .mission-card,:root[data-theme="light"] .ev-stats>div,:root[data-theme="light"] .ev-panel,:root[data-theme="light"] .ev-card,:root[data-theme="light"] .jn-stats article,:root[data-theme="light"] .jn-editor,:root[data-theme="light"] .jn-prompts,:root[data-theme="light"] .jn-entries,:root[data-theme="light"] .jn-entry,:root[data-theme="light"] .sr-period,:root[data-theme="light"] .sr-overview article,:root[data-theme="light"] .sr-metrics article,:root[data-theme="light"] .sr-panel,:root[data-theme="light"] .sr-detail-grid>div,:root[data-theme="light"] .vs-library,:root[data-theme="light"] .vs-player-area,:root[data-theme="light"] .vs-result,:root[data-theme="light"] .ss-panel,:root[data-theme="light"] .ra-rank,:root[data-theme="light"] .ra-achievement,:root[data-theme="light"] .ra-reward,:root[data-theme="light"] .ra-unlock{background:#fff!important;border-color:#e2d9ed!important;color:#292037!important}
+:root[data-theme="light"] .dp-heading p,:root[data-theme="light"] .dp-summary small,:root[data-theme="light"] .dp-summary span,:root[data-theme="light"] .dp-task-meta>span,:root[data-theme="light"] .dream-description,:root[data-theme="light"] .mission-main p,:root[data-theme="light"] .mission-meta span,:root[data-theme="light"] .ev-card p,:root[data-theme="light"] .ev-card small,:root[data-theme="light"] .jn-entry-content,:root[data-theme="light"] .sr-note,:root[data-theme="light"] .sr-footnote,:root[data-theme="light"] .vs-result-copy>p,:root[data-theme="light"] .vs-result-copy>small,:root[data-theme="light"] .ss-panel p,:root[data-theme="light"] .ra-ach-copy p,:root[data-theme="light"] .ra-reward p{color:#62596d!important}
+@media(max-width:800px){
+ :root[data-theme="light"] .asteria-topbar{background:rgba(255,253,255,.98)!important}
+ :root[data-theme="light"] .native-module-card{min-height:118px!important}
+ :root[data-theme="light"] .asteria-mobile-dock{background:rgba(255,253,255,.97)!important;border-color:#e1d6eb!important;box-shadow:0 10px 30px rgba(48,32,65,.14)!important}
+ :root[data-theme="light"] .asteria-mobile-dock button{color:#65596f!important}
+ :root[data-theme="light"] .asteria-mobile-dock button.active{color:#69408e!important;background:#f0e7f7!important}
+}
