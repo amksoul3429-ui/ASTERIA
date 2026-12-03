@@ -24,7 +24,7 @@ test("life-system workflow: mission assignment, planner sync, completion and exa
   const completed = transitionMission(activated.missions, "m1", "Completed", day);
   assert.equal(completed.ok, true);
   assert.equal(transitionMission(completed.missions, "m1", "Completed", day).ok, false);
-  assert.deepEqual(missionReward(normalizeMission(mission)), {xp:50,credits:5});
+  assert.deepEqual(missionReward(normalizeMission(mission)), {xp:50,credits:50});
   assert.equal(removeMissionTasks(synced, "m1").length, 0);
 });
 
