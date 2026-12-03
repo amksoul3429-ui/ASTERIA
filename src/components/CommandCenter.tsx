@@ -15,7 +15,7 @@ const modules:{page:Page;title:string;description:string;icon:any;accent:string}
  {page:'Videos',title:'Video Learning Studio',description:'Learn through curated videos',icon:Video,accent:'rose'},
  {page:'Rewards',title:'Rewards & Achievements',description:'XP, credits and milestones',icon:Trophy,accent:'gold'},
  {page:'Journal',title:'Personal Journal',description:'Capture thoughts and reflections',icon:NotebookPen,accent:'violet'},
- {page:'Reports',title:'System Reports',description:'Review patterns and progress',icon:ChartNoAxesCombined,accent:'blue'},
+ {page:'Reports',title:'System Reports',description:'Review patterns and progress',icon:BarChart3,accent:'blue'},
  {page:'Explore',title:'Universal Explorer',description:'Explore the complete system',icon:Sparkles,accent:'teal'},
  {page:'Settings',title:'System Settings',description:'Personalise your workspace',icon:Wallet,accent:'rose'}
 ];
@@ -33,7 +33,7 @@ export default function CommandCenter({data,level,xpIntoLevel,onOpen,onNavigate,
  const missions=(tasks.length?tasks:active).slice(0,3);
  return <div className="mythic-dashboard native-command-center">
   <div className="mythic-welcome"><div className="mythic-welcome-mark">✧</div><div><h1>Good {now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'}, Explorer</h1><p>Dream bigger. Grow stronger. Achieve more.</p></div><span className="mythic-date">{prettyDate(now)}</span></div>
-  <section className="mythic-hero" aria-label="Your path, your becoming"><img className="mythic-reference-art" src="/ASTERIA/assets/asteria-reference-hero-dark.webp" alt="Your path, your becoming — a glowing compass before a mystical mountain city"/></section>
+  <section className="mythic-hero" aria-label="Your path, your becoming"><img className="mythic-reference-art mythic-dark-art" src="/ASTERIA/assets/asteria-reference-hero-dark.webp" alt="A glowing compass before a mystical mountain city"/><img className="mythic-reference-art mythic-light-art" src="/ASTERIA/assets/asteria-reference-hero-light.svg" alt="A luminous lavender mountain city and compass — Your path, your becoming"/></section>
   <section className="native-command-strip"><div><span>PERSONAL INTELLIGENCE SYSTEM</span><b>Your life, in one place.</b><small>One connected space for planning, learning, growth and long-term mastery.</small></div><div className="native-command-date"><CalendarDays size={16}/><span>{prettyDate(now)}</span></div></section>
   <section className="mythic-top-grid">
    <article className="mythic-panel mythic-xp"><div className="mythic-level-ring" style={{'--ring':progress+'%'} as any}><div><small>Level</small><strong>{String(level).padStart(2,'0')}</strong></div></div><div className="mythic-xp-copy"><b>XP Progress</b><strong>{data.xp.toLocaleString()} / {(Math.floor(data.xp/500)+1)*500} XP</strong><div className="mythic-progress"><i style={{width:progress+'%'}}/></div><small>✦ Next Level: {Math.max(0,500-xpIntoLevel)} XP</small></div></article>
