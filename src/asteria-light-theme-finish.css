@@ -450,3 +450,28 @@
     align-items: flex-start;
   }
 }
+
+/* Light theme correction: reduce glare and give typography stronger hierarchy. */
+:root[data-theme="light"]{
+ --myth-bg:#eee9f3;--myth-panel:#f5f1f8;--myth-panel2:#e9e2ef;--myth-line:#d2c7dc;--myth-text:#21172d;--myth-muted:#4b4057;
+ --a-bg:#eee9f3;--a-surface:#f5f1f8;--a-surface2:#e9e2ef;--a-border:#d2c7dc;--a-text:#21172d;--a-muted:#4b4057;
+ --cel-bg:#eee9f3;--cel-bg2:#e8e0ed;--cel-surface:#f5f1f8;--cel-surface2:#e9e2ef;--cel-border:#d2c7dc;--cel-text:#21172d;--cel-muted:#4b4057;--cel-soft:#62566e;
+ --asteria-bg:#eee9f3;--asteria-surface:#f5f1f8;--asteria-surface-raised:#e9e2ef;--asteria-border:#d2c7dc;--asteria-text:#21172d;--asteria-muted:#4b4057;--asteria-accent:#59377f;--asteria-accent-soft:#e4d9ed;
+ --lt-bg:#eee9f3;--lt-surface:#f5f1f8;--lt-surface-soft:#e9e2ef;--lt-surface-raised:#e4dbe9;--lt-line:#d2c7dc;--lt-line-strong:#bcaec9;--lt-ink:#21172d;--lt-ink-soft:#41364d;--lt-muted:#554a60;--lt-faint:#65596f;--lt-accent:#59377f;--lt-accent-soft:#e3d8ed;
+}
+:root[data-theme="light"] body,:root[data-theme="light"] #root,:root[data-theme="light"] .asteria-shell{background:radial-gradient(ellipse at 8% 0%,rgba(169,139,197,.14),transparent 38%),radial-gradient(ellipse at 94% 88%,rgba(190,169,207,.16),transparent 35%),#eee9f3!important;color:#21172d!important}
+:root[data-theme="light"] .asteria-shell{font-weight:500;color:#21172d!important}
+:root[data-theme="light"] .asteria-shell :is(h1,h2,h3,h4,h5,h6,strong,b,th,legend,.title,.heading,.card-title,.section-title){font-weight:750!important;color:#21172d!important}
+:root[data-theme="light"] .asteria-shell :is(p,small,label,.muted,.description,.subtitle,.meta,.helper,.hint,.empty,.footnote){color:#41364d!important;font-weight:550}
+:root[data-theme="light"] .asteria-shell :is(button,a,.asteria-nav-item,.navigation-item){font-weight:650}
+:root[data-theme="light"] .asteria-shell :is(.panel,.stat,.record,.operator,.modal,.navigation-panel,.daily-planner,.dream,.mission-control,.evolution,.journal,.sr-wrap,.video-studio,.ss-wrap,.ra-page,.km,.dp-calendar,.dp-task,.dream-card,.mission-card,.ev-card,.jn-entry,.sr-panel,.vs-result,.ss-panel,.ra-reward,.ra-achievement,.native-module-section,.native-module-card,.native-command-strip,.mythic-panel,.mythic-lower-row,.asteria-companion-card,.asteria-insight-card,.asteria-privacy-card){background-color:#f5f1f8!important;border-color:#d2c7dc!important;color:#21172d!important;box-shadow:0 8px 24px rgba(48,31,65,.07)!important}
+:root[data-theme="light"] .asteria-shell :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#f8f5fa!important;color:#21172d!important;border-color:#bcaec9!important}
+:root[data-theme="light"] .asteria-shell :is(input,textarea,select)::placeholder{color:#65596f!important;opacity:1}
+:root[data-theme="light"] .asteria-sidebar{background:linear-gradient(180deg,#f5f1f8,#eae3f0)!important}
+:root[data-theme="light"] .asteria-topbar{background:rgba(245,241,248,.97)!important}
+:root[data-theme="light"] .asteria-nav-item{color:#3e334a!important}
+:root[data-theme="light"] .asteria-nav-item.active{background:#e2d6eb!important;color:#38204f!important;border-color:#c8b5d8!important}
+:root[data-theme="light"] .asteria-insight-rail{background:linear-gradient(180deg,#f5f1f8,#ebe4f1)!important}
+:root[data-theme="light"] .asteria-guide-message,:root[data-theme="light"] .asteria-suggestions button{background:#e9e1ef!important;color:#30233d!important}
+:root[data-theme="light"] .asteria-shell :is(.native-module-copy b,.native-command-strip b,.native-section-heading h2,.mythic-section-title>b,.mythic-focus-content b,.mythic-xp-copy>strong,.mythic-level-ring strong){color:#21172d!important;font-weight:800!important}
+:root[data-theme="light"] .asteria-shell :is(.native-module-copy small,.native-command-strip small,.native-section-heading p,.mythic-focus-content p,.mythic-xp-copy>small,.mythic-mission-row,.mythic-evolution-row){color:#41364d!important;font-weight:550}
