@@ -20,3 +20,17 @@
 :root[data-theme="light"] .asc-dialog{background:#fff;color:#202a3b;border-color:#d5dced}:root[data-theme="light"] .asc-option{background:#f7f7fc;border-color:#dce2ec;color:#202a3b}:root[data-theme="light"] .asc-option.selected{background:#efedff;border-color:#8c80d8}:root[data-theme="light"] .asc-option>small,:root[data-theme="light"] .asc-option>.asc-trait{color:#56627a}
 @media(max-width:700px){.asc-backdrop{padding:8px}.asc-dialog{width:100%;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);padding:14px;border-radius:15px}.asc-dialog h2{font-size:20px}.asc-desc{font-size:11px;line-height:1.45;margin:9px 0 11px}.asc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.asc-option{padding:9px;gap:5px}.asc-portrait{height:clamp(86px,24vw,122px)}.asc-option>b{font-size:13px}.asc-option>small{font-size:10px}.asc-option>.asc-trait{font-size:10px;line-height:1.35}}
 @media(max-width:360px){.asc-dialog{padding:11px}.asc-grid{gap:7px}.asc-option{padding:7px}.asc-portrait{height:84px}.asc-option>.asc-trait{font-size:9px}}
+
+
+/* Companion selector: keep portrait, name and role inside each scrollable card. */
+.asc-dialog{min-height:0}
+.asc-grid{grid-auto-rows:minmax(218px,auto);align-content:start}
+.asc-option{height:auto!important;min-height:218px!important;max-height:none!important;overflow:visible!important;justify-content:flex-start}
+.asc-portrait{height:128px!important;min-height:128px!important;max-height:128px!important;flex:0 0 128px!important}
+.asc-option>b,.asc-option>small,.asc-option>.asc-trait,.asc-option>em{position:relative;z-index:1;visibility:visible!important;opacity:1!important}
+.mythic-companion-sprite{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:9px;background-repeat:no-repeat;background-color:#21183a}
+@media(max-width:700px){
+ .asc-grid{grid-auto-rows:minmax(190px,auto)}
+ .asc-option{min-height:190px!important}
+ .asc-portrait{height:106px!important;min-height:106px!important;max-height:106px!important;flex-basis:106px!important}
+}
