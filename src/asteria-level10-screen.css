@@ -239,7 +239,9 @@ input::placeholder,textarea::placeholder { color: var(--l10-soft) !important; op
 @media (max-width: 1080px) {
   .asteria-layout { grid-template-columns:210px minmax(0,1fr) !important; }
   .asteria-workspace { grid-template-columns:minmax(0,1fr) !important; }
-  .asteria-insight-rail { display:none !important; }
+  /* Hide only the desktop rail. The companion sheet contains its own rail instance. */
+  .asteria-workspace > .asteria-insight-rail { display:none !important; }
+  .mobile-guide-sheet .asteria-insight-rail { display:flex !important; }
   .native-module-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
 }
 @media (max-width: 800px) {
