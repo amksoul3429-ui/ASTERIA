@@ -23,3 +23,5 @@ import './asteria-native-mobile.css';
 import './asteria-mobile-premium.css';
 
 import './asteria-light-theme-finish.css';
+
+import './asteria-level10-screen.css';
