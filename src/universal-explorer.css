@@ -73,3 +73,27 @@
 }
 :root[data-theme="light"] .ux-search input{color:#21172c!important}
 :root[data-theme="light"] .ux-search input::placeholder{color:#51465b!important;opacity:1}
+
+
+/* Explorer mobile refinement: keep the quick filters readable and clear the fixed dock. */
+@media(max-width:560px){
+  .ux-heading{padding:17px}
+  .ux-heading h2{font-size:24px;margin:8px 0 5px;line-height:1.18}
+  .ux-heading p{font-size:12px;line-height:1.5}
+  .ux-overview-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .ux-overview-strip>div{min-width:0;padding:9px 8px;gap:5px}
+  .ux-overview-strip b{font-size:17px}
+  .ux-overview-strip span{font-size:7px;line-height:1.2;letter-spacing:.35px;white-space:normal}
+  .ux-search{flex-wrap:nowrap;padding:10px;gap:8px}
+  .ux-search input{flex:1 1 0;flex-basis:0;min-width:0;font-size:12px}
+  .ux-search button{flex:0 0 auto;padding:10px 11px}
+  .ux-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .ux-tabs button{width:100%;min-width:0;min-height:40px;flex:none;justify-content:center;padding:8px 6px;font-size:9px;line-height:1.25;text-align:center;white-space:normal}
+  .ux-tabs b{font-size:9px}
+  .ux-area-grid{gap:9px}
+}
+@media(max-width:360px){
+  .ux-overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ux-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ux-heading h2{font-size:22px}
+}
