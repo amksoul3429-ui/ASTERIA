@@ -1,10 +1,6 @@
 name: Build and deploy ASTERIA to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,9 +8,11 @@ permissions:
   pages: write
   id-token: write
 
+# Automatic push/PR quality builds and deployment are handled by build.yml.
+# Keep this workflow as a manual recovery path without cancelling required checks.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: asteria-manual-pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -37,7 +35,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:
