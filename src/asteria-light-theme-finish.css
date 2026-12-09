@@ -606,3 +606,12 @@
   color:#fff!important;
   border-color:#6f5294!important;
 }
+
+
+/* Shared mobile safe area: never let the fixed navigation dock cover the last action. */
+@media(max-width:800px){
+  .asteria-workspace .content{
+    padding-bottom:calc(112px + env(safe-area-inset-bottom))!important;
+    scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom));
+  }
+}
