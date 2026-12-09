@@ -1,10 +1,10 @@
 import {useMemo,useState} from 'react';
-import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,Compass,ExternalLink,FileText,Filter,Globe2,GraduationCap,Layers3,PlayCircle,Search,Sparkles,Target,Video,Wallet} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,CheckCircle2,Compass,ExternalLink,Filter,Globe2,PlayCircle,Search,Video} from 'lucide-react';
 import type {Page} from './core/navigation';
 import type {Data,Item} from './core/appData';
 import './universal-explorer.css';
 type VideoItem={id:string;url:string;title:string;provider:string};
-type Result={id:string;title:string;detail:string;kind:string;page:Page;icon:'module'|'mission'|'goal'|'task'|'course'|'video'|'journal'|'reward';done?:boolean};
+type Result={id:string;title:string;detail:string;kind:string;page:Page;keywords?:string[];done?:boolean};
 type Props={data:Data;videos?:VideoItem[];onChange?:(videos:VideoItem[])=>void;onNavigate?:(page:Page)=>void};
 const MODULES:{title:string;page:Page;description:string;keywords:string[];group:string}[]=[
 {title:'Command Center',page:'Overview',description:'Daily priorities, progress, focus and active work.',keywords:['dashboard','today','focus','progress','overview'],group:'Plan & Execute'},
@@ -34,24 +34,24 @@ const FEATURES:{title:string;detail:string;page:Page;keywords:string[]}[]=[
 const TOPICS=['Astronomy','Cosmology','Quantum mechanics','Mathematics','Computer science','Artificial intelligence','World history','Philosophy','Psychology','Economics','Earth science','Literature','Engineering','Neuroscience','Ecology','Ethics'];
 const videoInfo=(raw:string):{embed:string;provider:string}|null=>{try{const u=new URL(raw);if(u.hostname==='youtu.be'||u.hostname.endsWith('youtube.com')){const id=u.hostname==='youtu.be'?u.pathname.slice(1):u.searchParams.get('v')||u.pathname.match(/\/embed\/([^/?]+)/)?.[1]||u.pathname.match(/\/shorts\/([^/?]+)/)?.[1];return id?{embed:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id),provider:'YouTube'}:null;}if(u.hostname.endsWith('vimeo.com')){const id=u.pathname.split('/').filter(Boolean).pop();return id&&/^\d+$/.test(id)?{embed:'https://player.vimeo.com/video/'+id,provider:'Vimeo'}:null;}}catch{}return null;};
 const textOf=(v:unknown)=>String(v??'');
-const recordResults=(records:Item[],kind:string,page:Page,icon:Result['icon']):Result[]=>records.map(r=>({id:kind+':'+r.id,title:textOf(r.title)||kind,detail:textOf(r.description)||textOf(r.category)||textOf(r.subject)||'Saved in your ASTERIA workspace',kind,page,icon,done:Boolean(r.done)||r.status==='Completed'}));
+const recordResults=(records:Item[],kind:string,page:Page):Result[]=>records.map(r=>({id:kind+':'+r.id,title:textOf(r.title)||kind,detail:textOf(r.description)||textOf(r.category)||textOf(r.subject)||'Saved in your ASTERIA workspace',kind,page,done:Boolean(r.done)||r.status==='Completed'}));
 export default function UniversalExplorer({data,videos:providedVideos,onChange,onNavigate}:Props){
 const [query,setQuery]=useState(''),[tab,setTab]=useState<'all'|'modules'|'records'|'knowledge'|'discover'|'videos'>('all'),[loading,setLoading]=useState(false),[error,setError]=useState(''),[external,setExternal]=useState<{title:string;snippet:string;url:string}[]>([]),[searched,setSearched]=useState(''),[videoUrl,setVideoUrl]=useState(''),[videoTitle,setVideoTitle]=useState(''),[active,setActive]=useState<VideoItem|null>(null);
 const videos=providedVideos??(data.videos as unknown as VideoItem[]);
 const courses=useMemo(()=>data.knowledge||[],[data.knowledge]);
-const modules=useMemo<Result[]>(()=>MODULES.map(m=>({id:m.page,title:m.title,detail:m.description,kind:m.group,page:m.page,icon:'module'})),[]);
-const features=useMemo<Result[]>(()=>FEATURES.map(f=>({id:'feature:'+f.title,title:f.title,detail:f.detail,kind:'Tool & feature',page:f.page,icon:'module'})),[]);
+const modules=useMemo<Result[]>(()=>MODULES.map(m=>({id:m.page,title:m.title,detail:m.description,kind:m.group,page:m.page,keywords:m.keywords})),[]);
+const features=useMemo<Result[]>(()=>FEATURES.map(f=>({id:'feature:'+f.title,title:f.title,detail:f.detail,kind:'Tool & feature',page:f.page,keywords:f.keywords})),[]);
 const records=useMemo<Result[]>(()=>[
-...recordResults(data.missions||[],'Mission','Missions','mission'),
-...recordResults(data.tasks||[],'Planner task','Planner','task'),
-...recordResults(data.goals||[],'Life goal','Dream Life','goal'),
-...recordResults(data.journal||[],'Journal entry','Journal','journal'),
-...recordResults(data.rewards||[],'Reward','Rewards','reward')
+...recordResults(data.missions||[],'Mission','Missions'),
+...recordResults(data.tasks||[],'Planner task','Planner'),
+...recordResults(data.goals||[],'Life goal','Dream Life'),
+...recordResults(data.journal||[],'Journal entry','Journal'),
+...recordResults(data.rewards||[],'Reward','Rewards')
 ], [data.missions,data.tasks,data.goals,data.journal,data.rewards]);
-const learning=useMemo<Result[]>(()=>courses.map((c:any)=>({id:'course:'+c.id,title:textOf(c.title)||textOf(c.subject)||'Knowledge course',detail:textOf(c.description)||textOf(c.subject)||'Saved course in Knowledge Library',kind:'Knowledge course',page:'Knowledge',icon:'course',done:Boolean(c.done)})),[courses]);
-const videoResults=useMemo<Result[]>(()=>videos.map(v=>({id:'video:'+v.id,title:v.title||'Saved video',detail:v.provider||'Saved lesson',kind:'Saved video',page:'Videos',icon:'video'})),[videos]);
+const learning=useMemo<Result[]>(()=>courses.flatMap((c:any)=>[{id:'course:'+c.id,title:textOf(c.title)||textOf(c.subject)||'Knowledge course',detail:textOf(c.description)||textOf(c.subject)||'Saved course in Knowledge Library',kind:'Knowledge course',page:'Knowledge' as Page,done:Boolean(c.done),keywords:[textOf(c.subject)]},...(Array.isArray(c.lessons)?c.lessons.map((lesson:any)=>({id:'lesson:'+c.id+':'+lesson.id,title:textOf(lesson.title)||'Lesson',detail:textOf(lesson.summary)||textOf(c.title)||'Course lesson',kind:'Course lesson · '+textOf(c.title),page:'Knowledge' as Page,done:Boolean(lesson.done),keywords:[textOf(c.subject),textOf(c.title)]})):[])]),[courses]);
+const videoResults=useMemo<Result[]>(()=>videos.map(v=>({id:'video:'+v.id,title:v.title||'Saved video',detail:v.provider||'Saved lesson',kind:'Saved video',page:'Videos'})),[videos]);
 const searchable=useMemo(()=>[...modules,...features,...records,...learning,...videoResults], [modules,features,records,learning,videoResults]);
-const filtered=useMemo(()=>{const q=query.trim().toLowerCase();let list=searchable;if(tab==='modules')list=[...modules,...features];if(tab==='records')list=records;if(tab==='knowledge')list=learning;if(tab==='videos')list=videoResults;if(tab==='discover')list=[];if(q)list=list.filter(x=>(x.title+' '+x.detail+' '+x.kind+' '+x.page).toLowerCase().includes(q));else if(tab==='all')list=[...modules,...features];return list;},[query,tab,searchable,modules,features,records,learning,videoResults]);
+const filtered=useMemo(()=>{const q=query.trim().toLowerCase();let list=searchable;if(tab==='modules')list=[...modules,...features];if(tab==='records')list=records;if(tab==='knowledge')list=learning;if(tab==='videos')list=videoResults;if(tab==='discover')list=[];if(q)list=list.filter(x=>(x.title+' '+x.detail+' '+x.kind+' '+x.page+' '+(x.keywords||[]).join(' ')).toLowerCase().includes(q));else if(tab==='all')list=[...modules,...features];return list;},[query,tab,searchable,modules,features,records,learning,videoResults]);
 const doExternalSearch=async(term=query)=>{const q=term.trim();if(!q)return;setTab('discover');setQuery(q);setSearched(q);setLoading(true);setError('');setExternal([]);try{const response=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&srlimit=8&format=json&origin=*');if(!response.ok)throw new Error('Knowledge source is temporarily unavailable.');const json=await response.json();const items=(json.query?.search||[]) as {title:string;snippet:string}[];setExternal(items.map(x=>({title:x.title,snippet:x.snippet.replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').replace(/&#039;/g,"'"),url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_'))})));if(!items.length)setError('No matching entries. Try a broader search.');}catch(e){setError(e instanceof Error?e.message:'Search failed. Check your connection and try again.');}finally{setLoading(false);}};
 const saveVideo=()=>{const info=videoInfo(videoUrl);if(!info)return;const item={id:info.embed,title:videoTitle.trim()||'Saved educational video',url:videoUrl.trim(),provider:info.provider};onChange?.([item,...videos.filter(v=>v.id!==item.id)]);setActive(item);setVideoUrl('');setVideoTitle('');};
 const removeVideo=(id:string)=>{onChange?.(videos.filter(v=>v.id!==id));if(active?.id===id)setActive(null);};
