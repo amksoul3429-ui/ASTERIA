@@ -5,7 +5,7 @@ import { createUniversalKnowledgeCourses } from "../core/knowledgeCatalog";
 import { dueKnowledgeReviews, knowledgeMastery, recordKnowledgeReview } from "../core/learningMastery";
 import "./KnowledgeLibrary.css";
 
-type Props = { courses: any[]; credits: number; onChange: (courses: KnowledgeCourse[]) => void; onEconomy: (courses: KnowledgeCourse[], credits: number, xp: number) => void };
+type Props = { courses: any[]; credits: number; onChange: (courses: KnowledgeCourse[]) => void; onEconomy: (courses: KnowledgeCourse[], credits: number, xp: number) => void; openTarget?: { courseId: string; lessonId?: string } | null; onOpenTargetHandled?: () => void };
 const categories = ["All subjects", "Science", "Technology", "Business", "Mathematics", "Psychology", "Humanities", "Philosophy", "Health science", "Creative arts", "Practical skills"];
 const levels = ["All depths", "Foundation to Advanced"];
 const categoryFor = (subject: string) => {
@@ -23,7 +23,7 @@ const categoryFor = (subject: string) => {
   if (/research|thesis|academic|advanced/.test(s)) return "Advanced research";
   return "Practical skills";
 };
-export default function KnowledgeLibrary({ courses, credits, onChange, onEconomy }: Props) {
+export default function KnowledgeLibrary({ courses, credits, onChange, onEconomy, openTarget, onOpenTargetHandled }: Props) {
   const normalized = useMemo(() => courses.map(normalizeKnowledgeCourse).filter((c): c is KnowledgeCourse => !!c), [courses]);
   const [category, setCategory] = useState("All subjects");
   const [level, setLevel] = useState("All depths");
@@ -58,6 +58,13 @@ export default function KnowledgeLibrary({ courses, credits, onChange, onEconomy
     const merged = [...refreshed, ...customCourses];
     if (JSON.stringify(merged) !== JSON.stringify(normalized)) onChange(merged);
   }, [normalized, onChange]);
+  useEffect(() => {
+    if (!openTarget) return;
+    setSelectedId(openTarget.courseId);
+    setActiveLesson(openTarget.lessonId || "");
+    if (normalized.some(course => course.id === openTarget.courseId)) onOpenTargetHandled?.();
+  }, [openTarget, normalized, onOpenTargetHandled]);
+
   const summary = knowledgeSummary(normalized);
   const mastery = knowledgeMastery(normalized);
   const dueReviews = dueKnowledgeReviews(normalized);
