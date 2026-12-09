@@ -475,3 +475,29 @@
 :root[data-theme="light"] .asteria-guide-message,:root[data-theme="light"] .asteria-suggestions button{background:#e9e1ef!important;color:#30233d!important}
 :root[data-theme="light"] .asteria-shell :is(.native-module-copy b,.native-command-strip b,.native-section-heading h2,.mythic-section-title>b,.mythic-focus-content b,.mythic-xp-copy>strong,.mythic-level-ring strong){color:#21172d!important;font-weight:800!important}
 :root[data-theme="light"] .asteria-shell :is(.native-module-copy small,.native-command-strip small,.native-section-heading p,.mythic-focus-content p,.mythic-xp-copy>small,.mythic-mission-row,.mythic-evolution-row){color:#41364d!important;font-weight:550}
+
+/* Whole-app light palette correction: muted lavender stone, not bright white. */
+:root[data-theme="light"]{
+ color-scheme:light;
+ --cel-bg:#e9e4ed;--cel-bg2:#e5dfe9;--cel-surface:#f1edf4;--cel-surface2:#e8e1ec;--cel-border:#cec2d5;--cel-text:#241a30;--cel-muted:#4e4358;--cel-soft:#5d5267;--cel-violet:#59377f;--cel-cyan:#347d83;--cel-shadow:0 12px 30px rgba(43,29,54,.09);
+ --myth-bg:#e9e4ed;--myth-panel:#f1edf4;--myth-panel2:#e8e1ec;--myth-line:#cec2d5;--myth-text:#241a30;--myth-muted:#4e4358;
+ --a-bg:#e9e4ed;--a-surface:#f1edf4;--a-surface2:#e8e1ec;--a-border:#cec2d5;--a-text:#241a30;--a-muted:#4e4358;--a-accent:#59377f;
+ --asteria-bg:#e9e4ed;--asteria-surface:#f1edf4;--asteria-surface-raised:#e8e1ec;--asteria-border:#cec2d5;--asteria-text:#241a30;--asteria-muted:#4e4358;--asteria-accent:#59377f;--asteria-accent-soft:#e0d5e8;
+ --lt-bg:#e9e4ed;--lt-surface:#f1edf4;--lt-surface-soft:#e8e1ec;--lt-surface-raised:#e3dbe7;--lt-line:#cec2d5;--lt-line-strong:#b9a9c4;--lt-ink:#241a30;--lt-ink-soft:#382d43;--lt-muted:#4e4358;--lt-faint:#5d5267;--lt-accent:#59377f;--lt-accent-soft:#e0d5e8;
+}
+:root[data-theme="light"] html,:root[data-theme="light"] body,:root[data-theme="light"] #root,:root[data-theme="light"] .shell,:root[data-theme="light"] .asteria-shell,:root[data-theme="light"] .asteria-workspace>main{background-color:#e9e4ed!important;color:#241a30!important}
+:root[data-theme="light"] body{background-image:radial-gradient(ellipse at 12% 0%,rgba(138,104,165,.10),transparent 38%),radial-gradient(ellipse at 95% 90%,rgba(125,105,143,.08),transparent 36%)!important}
+:root[data-theme="light"] .asteria-shell{color:#241a30!important;font-weight:550}
+:root[data-theme="light"] .asteria-shell :is(h1,h2,h3,h4,h5,h6,strong,b,th,legend){color:#241a30!important;font-weight:800!important}
+:root[data-theme="light"] .asteria-shell :is(p,small,label,.muted,.description,.subtitle,.meta,.helper,.hint,.empty,.footnote,li){color:#44394f!important;font-weight:600}
+:root[data-theme="light"] .asteria-shell :is(button,a,.asteria-nav-item,.navigation-item){font-weight:700}
+:root[data-theme="light"] .asteria-sidebar,:root[data-theme="light"] .asteria-insight-rail{background:linear-gradient(180deg,#f1edf4,#e7e0eb)!important;border-color:#cec2d5!important}
+:root[data-theme="light"] .asteria-topbar{background:rgba(241,237,244,.96)!important;border-color:#cec2d5!important}
+:root[data-theme="light"] .asteria-nav-item{color:#382d43!important}
+:root[data-theme="light"] .asteria-nav-item.active{background:#dfd4e7!important;color:#2d1d3a!important;border-color:#bca9c9!important}
+:root[data-theme="light"] .asteria-shell :is(.panel,.stat,.record,.operator,.modal,.navigation-panel,.daily-planner,.dream,.mission-control,.evolution,.journal,.sr-wrap,.video-studio,.ss-wrap,.ra-page,.km,.dp-calendar,.dp-task,.dream-card,.mission-card,.ev-card,.jn-entry,.sr-panel,.vs-result,.ss-panel,.ra-reward,.ra-achievement,.native-module-section,.native-module-card,.native-command-strip,.mythic-panel,.mythic-lower-row,.asteria-companion-card,.asteria-insight-card,.asteria-privacy-card,[class*="-card"],[class*="-panel"],[class*="-stat"],[class*="-summary"],[class*="-editor"],[class*="-entries"],[class*="-calendar"],[class*="-result"],[class*="-library"],[class*="-overview"],[class*="-prompts"],[class*="-reward"],[class*="-achievement"]){background-color:#f1edf4!important;border-color:#cec2d5!important;color:#241a30!important;box-shadow:0 7px 22px rgba(43,29,54,.075)!important}
+:root[data-theme="light"] .asteria-shell :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#e8e1ec!important;color:#241a30!important;border-color:#bfaecb!important;font-weight:650!important}
+:root[data-theme="light"] .asteria-shell :is(input,textarea,select)::placeholder{color:#5d5267!important;opacity:1}
+:root[data-theme="light"] .asteria-shell :is(.native-module-copy b,.native-command-strip b,.native-section-heading h2,.mythic-section-title>b,.mythic-focus-content b,.mythic-xp-copy>strong,.mythic-level-ring strong){color:#241a30!important;font-weight:850!important}
+:root[data-theme="light"] .asteria-shell :is(.native-module-copy small,.native-command-strip small,.native-section-heading p,.mythic-focus-content p,.mythic-xp-copy>small,.mythic-mission-row,.mythic-evolution-row){color:#44394f!important;font-weight:600!important}
+:root[data-theme="light"] .asteria-shell :is(.dp-summary small,.dp-summary span,.dp-task-meta>span,.dp-notes,.dp-group h3,.dp-footnote,.dream-description,.dream-milestone small,.mission-main p,.mission-meta span,.ev-card p,.ev-card small,.jn-entry-meta span,.jn-entry-content,.sr-period span,.sr-overview small,.sr-panel-head>small,.vs-item-copy small){color:#51465b!important;font-weight:600!important}
