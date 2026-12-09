@@ -615,3 +615,53 @@
     scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom));
   }
 }
+
+
+/* Mobile Command Center: replace the ultra-wide desktop artwork with a readable compact hero. */
+@media(max-width:800px){
+  .mythic-dashboard.native-command-center .mythic-hero{
+    position:relative!important;
+    display:block!important;
+    height:88px!important;
+    min-height:88px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    border-radius:15px!important;
+    border:1px solid rgba(184,157,225,.36)!important;
+    background:radial-gradient(circle at 88% 18%,rgba(170,137,224,.28),transparent 35%),linear-gradient(115deg,#172840,#282545 72%,#392b4d)!important;
+  }
+  .mythic-dashboard.native-command-center .mythic-hero .mythic-reference-art{
+    display:none!important;
+  }
+  .mythic-dashboard.native-command-center .mythic-hero::before{
+    content:"YOUR PATH, YOUR BECOMING";
+    position:absolute;
+    inset:0 12px 34px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    color:#f5edff;
+    text-align:center;
+    font:700 14px/1.25 Georgia,serif;
+    letter-spacing:.1px;
+  }
+  .mythic-dashboard.native-command-center .mythic-hero::after{
+    content:"Every step you take builds a greater you.";
+    position:absolute;
+    inset:auto 10px 13px;
+    display:block;
+    color:#d8c9eb;
+    text-align:center;
+    font:500 10px/1.25 "DM Sans",sans-serif;
+  }
+  :root[data-theme="light"] .mythic-dashboard.native-command-center .mythic-hero{
+    background:radial-gradient(circle at 88% 18%,rgba(164,132,201,.24),transparent 35%),linear-gradient(115deg,#eee6f4,#e5d9ed 72%,#dacde5)!important;
+    border-color:#c7b5d5!important;
+  }
+  :root[data-theme="light"] .mythic-dashboard.native-command-center .mythic-hero::before{
+    color:#2e2040!important;
+  }
+  :root[data-theme="light"] .mythic-dashboard.native-command-center .mythic-hero::after{
+    color:#58476a!important;
+  }
+}
