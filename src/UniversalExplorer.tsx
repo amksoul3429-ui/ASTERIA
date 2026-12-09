@@ -302,7 +302,7 @@ export default function UniversalExplorer({ data, onNavigate, onOpenTarget }: Pr
 
     <form className="ux-search" onSubmit={event => { event.preventDefault(); if (tab === "discover") void doExternalSearch(); }}>
       <Search size={19}/>
-      <input value={query} onChange={event => { setQuery(event.target.value); setExpanded(false); }} placeholder="Search everything: records, lesson content, tools, goals, pathways…"/>
+      <input value={query} onChange={event => { setQuery(event.target.value); setExpanded(false); }} placeholder="Search your whole ASTERIA system…"/>
       <button type="submit" disabled={!query.trim() || loading}>{loading ? "SEARCHING…" : tab === "discover" ? "DISCOVER" : "SEARCH"}</button>
     </form>
 
