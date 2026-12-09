@@ -501,3 +501,79 @@
 :root[data-theme="light"] .asteria-shell :is(.native-module-copy b,.native-command-strip b,.native-section-heading h2,.mythic-section-title>b,.mythic-focus-content b,.mythic-xp-copy>strong,.mythic-level-ring strong){color:#241a30!important;font-weight:850!important}
 :root[data-theme="light"] .asteria-shell :is(.native-module-copy small,.native-command-strip small,.native-section-heading p,.mythic-focus-content p,.mythic-xp-copy>small,.mythic-mission-row,.mythic-evolution-row){color:#44394f!important;font-weight:600!important}
 :root[data-theme="light"] .asteria-shell :is(.dp-summary small,.dp-summary span,.dp-task-meta>span,.dp-notes,.dp-group h3,.dp-footnote,.dream-description,.dream-milestone small,.mission-main p,.mission-meta span,.ev-card p,.ev-card small,.jn-entry-meta span,.jn-entry-content,.sr-period span,.sr-overview small,.sr-panel-head>small,.vs-item-copy small){color:#51465b!important;font-weight:600!important}
+
+
+/* ASTERIA light theme v3: reduce glare across the entire workspace and strengthen text. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --myth-bg:#ded8e3;--myth-panel:#eae4ed;--myth-panel2:#e1dbe6;--myth-line:#c2b7cc;--myth-text:#21172c;--myth-muted:#403649;
+  --a-bg:#ded8e3;--a-surface:#eae4ed;--a-surface2:#e1dbe6;--a-border:#c2b7cc;--a-text:#21172c;--a-muted:#403649;--a-accent:#543276;
+  --cel-bg:#ded8e3;--cel-bg2:#d9d2de;--cel-surface:#eae4ed;--cel-surface2:#e1dbe6;--cel-border:#c2b7cc;--cel-text:#21172c;--cel-muted:#403649;--cel-soft:#50445a;--cel-violet:#543276;
+  --asteria-bg:#ded8e3;--asteria-surface:#eae4ed;--asteria-surface-raised:#e1dbe6;--asteria-border:#c2b7cc;--asteria-text:#21172c;--asteria-muted:#403649;--asteria-accent:#543276;--asteria-accent-soft:#d9cfe2;
+  --lt-bg:#ded8e3;--lt-surface:#eae4ed;--lt-surface-soft:#e1dbe6;--lt-surface-raised:#d9d2de;--lt-line:#c2b7cc;--lt-line-strong:#aa9bb7;--lt-ink:#21172c;--lt-ink-soft:#30263a;--lt-muted:#403649;--lt-faint:#50445a;--lt-accent:#543276;--lt-accent-soft:#d9cfe2;
+}
+:root[data-theme="light"] body,
+:root[data-theme="light"] #root,
+:root[data-theme="light"] .shell,
+:root[data-theme="light"] .asteria-shell{
+  background:#ded8e3!important;
+  color:#21172c!important;
+}
+:root[data-theme="light"] .asteria-sidebar,
+:root[data-theme="light"] .asteria-insight-rail{
+  background:linear-gradient(180deg,#eae4ed 0%,#ded7e4 100%)!important;
+  border-color:#c2b7cc!important;
+}
+:root[data-theme="light"] .asteria-topbar{
+  background:rgba(234,228,237,.97)!important;
+  border-color:#c2b7cc!important;
+}
+:root[data-theme="light"] .asteria-workspace,
+:root[data-theme="light"] .asteria-workspace>main,
+:root[data-theme="light"] .asteria-workspace .content{
+  color:#21172c!important;
+}
+:root[data-theme="light"] .asteria-shell :is(
+  .panel,.stat,.record,.operator,.modal,.navigation-panel,.daily-planner,.dream,.mission-control,
+  .evolution,.journal,.sr-wrap,.video-studio,.ss-wrap,.ra-page,.km,.dp-calendar,.dp-task,
+  .dream-card,.mission-card,.ev-card,.jn-entry,.sr-panel,.vs-result,.ss-panel,.ra-reward,
+  .ra-achievement,.native-module-section,.native-module-card,.native-command-strip,.mythic-panel,
+  .mythic-lower-row,.mythic-welcome,.mythic-hero,.asteria-companion-card,.asteria-insight-card,
+  .asteria-privacy-card,[class*="-card"],[class*="-panel"],[class*="-tile"],[class*="-summary"],
+  [class*="-widget"],[class*="-result"],[class*="-entry"],[class*="-calendar"],[class*="-editor"],
+  [class*="-welcome"],[class*="-intro"],[class*="-stat"]
+){
+  background:#eae4ed!important;
+  border-color:#c2b7cc!important;
+  color:#21172c!important;
+  box-shadow:0 5px 16px rgba(42,29,54,.065)!important;
+}
+:root[data-theme="light"] .asteria-shell :is(
+  input:not([type=checkbox]):not([type=radio]),textarea,select
+){
+  background:#ddd6e2!important;
+  color:#21172c!important;
+  border-color:#b7a9c2!important;
+  font-weight:650!important;
+}
+:root[data-theme="light"] .asteria-shell :is(input,textarea,select)::placeholder{
+  color:#51465b!important;opacity:1;
+}
+:root[data-theme="light"] .asteria-shell :is(h1,h2,h3,h4,h5,h6,strong,b,th,legend){
+  color:#21172c!important;font-weight:850!important;
+}
+:root[data-theme="light"] .asteria-shell :is(p,small,label,li,td,.muted,.description,.subtitle,.meta,.helper,.hint,.empty,.footnote){
+  color:#403649;font-weight:600;
+}
+:root[data-theme="light"] .asteria-shell :is(button,a,.asteria-nav-item,.navigation-item){
+  font-weight:700;
+}
+:root[data-theme="light"] .asteria-shell a:not(.primary):not(.secondary){
+  color:#543276;
+}
+:root[data-theme="light"] .asteria-shell :focus-visible{
+  outline:2px solid #68418e!important;outline-offset:3px;
+}
+:root[data-theme="light"] .asteria-shell :is(.asteria-nav-item.active,.asteria-credit-chip,.asteria-level-chip){
+  background:#d8cde2!important;border-color:#b7a6c5!important;color:#2d1c3b!important;
+}

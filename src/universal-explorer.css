@@ -26,3 +26,50 @@
 :root[data-theme="light"] .ux-overview-strip>div,:root[data-theme="light"] .ux-video-form,:root[data-theme="light"] .ux-video-library .ux-video-list{background:#f0ebf3;border-color:#cec2d5}
 @media(max-width:850px){.ux-overview-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.ux-video-library{grid-template-columns:1fr}}
 @media(max-width:560px){.ux-overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ux-results-heading{align-items:flex-start;flex-direction:column}.ux-tabs button{flex:1 1 30%;font-size:8px}.ux-video-library{gap:9px}}
+
+
+/* Explorer v3: legible catalogue cards, complete index and muted light surfaces. */
+.ux-area-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ux-area-card{min-width:0;text-align:left;align-items:stretch;overflow-wrap:anywhere}
+.ux-area-card-top b{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.ux-area-kind{display:block;line-height:1.4}
+.ux-area-description{display:block;overflow-wrap:anywhere;line-height:1.55}
+.ux-show-more{justify-self:center;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:1px solid var(--a-border);border-radius:10px;background:var(--a-surface);color:var(--a-accent);font-size:10px;font-weight:850;letter-spacing:.6px;cursor:pointer}
+.ux-show-more:hover{background:var(--a-surface2);border-color:var(--a-accent)}
+.ux-overview-strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:920px){.ux-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ux-overview-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ux-area-grid{grid-template-columns:1fr}.ux-overview-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.ux-area-card{min-height:116px}}
+
+:root[data-theme="light"] .ux-heading,
+:root[data-theme="light"] .ux-area-card,
+:root[data-theme="light"] .ux-search,
+:root[data-theme="light"] .ux-no-results,
+:root[data-theme="light"] .ux-tabs button,
+:root[data-theme="light"] .ux-topics button,
+:root[data-theme="light"] .ux-overview-strip>div,
+:root[data-theme="light"] .ux-result,
+:root[data-theme="light"] .ux-results{
+  background:#eae4ed!important;border-color:#c2b7cc!important;color:#21172c!important;
+}
+:root[data-theme="light"] .ux-heading{background:#e7e0e9!important}
+:root[data-theme="light"] .ux-tabs button.active,
+:root[data-theme="light"] .ux-area-card:hover,
+:root[data-theme="light"] .ux-topics button:hover{
+  background:#ddd5e4!important;border-color:#9e89b0!important;color:#241630!important;
+}
+:root[data-theme="light"] .ux-heading h2,
+:root[data-theme="light"] .ux-area-card-top b,
+:root[data-theme="light"] .ux-results-heading b,
+:root[data-theme="light"] .ux-result h4,
+:root[data-theme="light"] .ux-no-results b{
+  color:#21172c!important;font-weight:850!important;
+}
+:root[data-theme="light"] .ux-heading p,
+:root[data-theme="light"] .ux-area-description,
+:root[data-theme="light"] .ux-results-heading span,
+:root[data-theme="light"] .ux-area-card>small,
+:root[data-theme="light"] .ux-source-note p{
+  color:#403649!important;font-weight:600!important;
+}
+:root[data-theme="light"] .ux-search input{color:#21172c!important}
+:root[data-theme="light"] .ux-search input::placeholder{color:#51465b!important;opacity:1}

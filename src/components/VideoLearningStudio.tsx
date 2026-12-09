@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BookOpen, CheckCircle2, Clock, ExternalLink, Film, Link2, Pencil, Play, Plus, Search, Trash2, Video, X } from "lucide-react";
 import { normalizeVideo, parseVideoUrl, videoChapterTimestamp, videoEmbedUrl, videoSummary, updateVideoStatus, type LearningVideo } from "../core/video";
 import { searchYouTubeEducationalVideos, type YouTubeSearchItem } from "../core/youtube";
 import "./VideoLearningStudio.css";
 
-type Props = { videos: any[]; courses: any[]; onChange: (videos: LearningVideo[]) => void; onOpenKnowledge: () => void };
+type Props = { videos: any[]; courses: any[]; onChange: (videos: LearningVideo[]) => void; onOpenKnowledge: () => void; openVideoId?: string | null; onOpenVideoHandled?: () => void };
 const uid = () => crypto.randomUUID();
 const seconds = (value: string) => { const p=value.trim().split(":").map(Number); return p.length===2 && p.every(Number.isFinite) ? Math.max(0,p[0]*60+p[1]) : p.length===3 && p.every(Number.isFinite) ? Math.max(0,p[0]*3600+p[1]*60+p[2]) : 0; };
-export default function VideoLearningStudio({ videos, courses, onChange, onOpenKnowledge }: Props) {
+export default function VideoLearningStudio({ videos, courses, onChange, onOpenKnowledge, openVideoId, onOpenVideoHandled }: Props) {
   const items = useMemo(() => videos.map(normalizeVideo).filter((v): v is LearningVideo => !!v), [videos]);
   const [selectedId,setSelectedId]=useState("");
   const [editing,setEditing]=useState<LearningVideo|null>(null);
@@ -31,6 +31,11 @@ export default function VideoLearningStudio({ videos, courses, onChange, onOpenK
   const [discoveryError,setDiscoveryError]=useState("");
   const [discoveryNotice,setDiscoveryNotice]=useState("");
   const [showKeySetup,setShowKeySetup]=useState(!localStorage.getItem("arvena-youtube-api-key"));
+  useEffect(() => {
+    if (!openVideoId || !items.some(video => video.id === openVideoId)) return;
+    setSelectedId(openVideoId);
+    onOpenVideoHandled?.();
+  }, [openVideoId, items, onOpenVideoHandled]);
   const current=items.find(v=>v.id===selectedId)||items[0]||null;
   const summary=videoSummary(items);
   const visible=items.filter(v=>(filter==="All"||v.status===filter)&&[v.title,v.subject,v.description,v.provider].join(" ").toLowerCase().includes(query.toLowerCase()));
