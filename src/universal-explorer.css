@@ -97,3 +97,28 @@
   .ux-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ux-heading h2{font-size:22px}
 }
+
+
+/* Mobile viewport finishing pass: show complete early results above the fixed navigation dock. */
+@media(max-width:560px){
+  .ux{gap:13px}
+  .ux-heading{padding:14px}
+  .ux-heading h2{font-size:22px;margin:6px 0 4px}
+  .ux-heading p{font-size:11px;line-height:1.4}
+  .ux-overview-strip>div{padding:7px}
+  .ux-overview-strip b{font-size:16px}
+  .ux-search{padding:8px 9px}
+  .ux-search input{font-size:11px}
+  .ux-search button{padding:9px 10px}
+  .ux-tabs{gap:6px;padding-bottom:7px}
+  .ux-tabs button{min-height:36px;padding:6px 5px;font-size:8px;line-height:1.2}
+  .ux-results-heading>div{gap:2px}
+  .ux-results-heading b{font-size:9px}
+  .ux-results-heading span{font-size:9px}
+  .ux-area-grid{gap:8px}
+  .ux-area-card{min-height:0;padding:11px;gap:8px}
+  .ux-area-card-top b{font-size:12px}
+  .ux-area-kind{font-size:8px}
+  .ux-area-description{font-size:10px;line-height:1.35}
+  .ux-area-card>small{font-size:8px}
+}
