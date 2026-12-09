@@ -577,3 +577,32 @@
 :root[data-theme="light"] .asteria-shell :is(.asteria-nav-item.active,.asteria-credit-chip,.asteria-level-chip){
   background:#d8cde2!important;border-color:#b7a6c5!important;color:#2d1c3b!important;
 }
+
+
+/* Whole-app audit fixes: Command Center hero framing and readable Dream Life light hero. */
+@media(max-width:800px){
+  .mythic-dashboard.native-command-center .mythic-hero .mythic-reference-art{
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    aspect-ratio:8.1 / 1!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
+:root[data-theme="light"] .dream-hero{
+  background:
+    radial-gradient(circle at 82% 28%,rgba(133,105,171,.12),transparent 27%),
+    linear-gradient(115deg,#e9e3ed,#e4dbea 72%,#ddd4e6)!important;
+  border-color:#c2b7cc!important;
+  color:#21172c!important;
+  box-shadow:0 7px 22px rgba(43,29,54,.07)!important;
+}
+:root[data-theme="light"] .dream-hero h1{color:#21172c!important}
+:root[data-theme="light"] .dream-hero p{color:#403649!important}
+:root[data-theme="light"] .dream-hero .dream-kicker{color:#543276!important}
+:root[data-theme="light"] .dream-hero .dream-primary{
+  background:linear-gradient(120deg,#70509a,#543276)!important;
+  color:#fff!important;
+  border-color:#6f5294!important;
+}
